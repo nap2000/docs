@@ -51,14 +51,8 @@ Auto Refresh
 
 The device will auto refresh when a case is assigned to the user, unassigned, or the data is modified.
 
-A version of the case for each survey!
---------------------------------------
+Bundles with several data surveys
+---------------------------------
 
-Currently if a user has access to two data surveys in a bundle and they are assigned a case then two copies of the case will be downloaded onto their device
-Both containing the same data but they will be opened by the different data surveys.
-
-It is possible that this situation will not happen in the real world.  Users who complete cases on phones might only be given access to one of the surveys
-in the bundle and hence will see only once case.
-
-If this is a situation that you need to deal with then contact smap support with a description of why this will happen and we will implement an appropriate 
-solution.
+A case is downloaded once, even if the user has access to more than one data survey in its bundle.  It is opened by
+the survey it was assigned with, see :ref:`create_case`.

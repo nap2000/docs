@@ -88,7 +88,9 @@ to guarantee that a submission will be unique. For example::
 
   ${name} serial(50)   
 
-The above serial function will add a unique number to every record starting from 50.
+The serial function adds the record's number in the survey's table to the value given, so the first record has the
+key ``Tom51``, the next ``Tom52`` and so on.  Spaces next to serial() are not kept.  The numbers are unique but can
+have gaps, as every saved version of a record takes a number.
 
 .. note::
 
