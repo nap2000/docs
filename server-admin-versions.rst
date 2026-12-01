@@ -6,6 +6,16 @@ Application Change History
 .. contents::
  :local:
 
+27.01.01
+--------
+
+Release Pending.  Not available for download.
+
+#.  Modules can be hidden from a user.  On the users page an administrator can untick modules to remove them from the
+    user's **Modules** menu, and choose the module the user starts in after logging on.  Both can also be set in the
+    users spreadsheet with the ``hidden_modules`` and ``start_module`` columns.  This only changes the menus; the user's
+    security groups still decide what they can use.  See :ref:`user-modules`.
+
 26.12.01
 --------
 
