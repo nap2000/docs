@@ -135,7 +135,8 @@ Requires Smap Server version 27.01+.
 
 Choose the modules shown in the user's **Modules** menu, and the module they start in when they log on.
 
-*  **Modules**.  Untick a module to hide it from the user's Modules menu and from the menu bar on the home page.
+*  **Modules**.  Only the modules that the ticked security groups give access to are listed, and the list changes
+   as soon as you tick or untick a security group.  Untick a module to hide it from the user's Modules menu and from the menu bar on the home page.
    This only changes the menus.  The user's security groups still decide what they can use, so a user who could
    reach a hidden module before can still open its pages and use its services.  The **Admin** module cannot be
    hidden from a user who has the Administrator security group, as they would no longer be able to change this.
