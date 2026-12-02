@@ -155,17 +155,54 @@ However after erasure the data cannot be recovered.
 Downloading
 -----------
 
-Select the download button next to a survey.  A dialog will be shown allowing the selection of the type of download.  The 
-options are:
+Select **Actions** next to a survey and then **Download**.  A dialog will be shown allowing the selection of the type of
+download.  The options are:
 
 *  XLS Form.  
 *  XML Form.  This is in XForm standard and may be useful if you need to copy your survey to a different system that
    imports data in this format.
-*  Codebook.  Shows the codes used in the survey with the corresponding label text.  For example you may have specified
-   the values for choices as a, b.  The codebook will show what these values mean.
+*  Codebook.  A PDF of the survey's codebook.  See :ref:`codebook`.
 *  PDF Template.  A PDF view of the survey that looks a little like a paper form might look.
 
 The current version of the survey will be downloaded.  If you want to get older XLS Form versions you can use the changes page.
+
+.. _codebook:
+
+Codebook
+--------
+
+Requires Smap Server version 27.01+.
+
+A codebook describes the data a survey collects, so that somebody analysing the data knows what each column holds and what
+each code means.  For example you may have specified the values for choices as a, b.  The codebook shows what these values
+mean.
+
+Open it by selecting **Actions** next to a survey and then **Codebook**, or from the survey editor by selecting **File** and
+then **Codebook**.  The codebook opens in a new browser tab.
+
+*  Only questions that hold data are included.  Notes, groups and the begin and end of repeats are left out.
+*  Each form, the main form and each repeating group, has its own section.  Questions are identified by their name.
+*  For each question it shows the type, the label and hint, the values the data can take, including the code and label of
+   each choice, and the rules that apply to it such as relevance, constraints, calculations and whether it is required,
+   read only, hidden or personal information.
+*  Preloads such as the start time and device id are listed, along with the instance id and instance name.
+*  A survey with several languages shows one language at a time.  Select the language at the top of the page.
+*  Search filters the questions by name or label.
+
+**Create PDF** downloads the codebook as a PDF.  The codebook option in the download dialog creates the same PDF, in
+portrait or landscape.
+
+**Export** downloads the codebook in a standard format that other tools can read.  The variables are the columns of the
+data as exported to CSV, including columns added by the server and one column per choice for select multiple questions that
+are not compressed.
+
+*  DDI Codebook 2.5 (XML).  The Data Documentation Initiative standard used by data archives and catalogs such as NADA.
+*  Frictionless Data Package (JSON).  A data package with a table schema for each form, giving each column's type,
+   allowed values and choice labels.
+
+.. note::
+
+  SPSS and Stata labels are already included when data is exported from **Analysis** in those formats.
 
 Blocking Surveys
 ----------------
@@ -182,8 +219,8 @@ the survey and ask the enumerator to resubmit.
 Public Links to WebForms
 ------------------------
 
-You can get a public link to a WebForm. To do this click on the **Get Link** button. You can then add or delete the link for the survey.
-The link button shows in dark blue for surveys that have a public link.
+You can get a public link to a WebForm. To do this select **Actions** next to the survey and then **Get Link**. You can then add or
+delete the link for the survey.  The **Actions** button is highlighted in orange for surveys that have a public link.
 
 The link can be copied and emailed to someone so that they can complete a survey without having to have an account on the 
 server.
@@ -198,5 +235,5 @@ server.
 
 .. warning::
 
-  The public link does not expire.  If you want to stop submissions from anonymous users you can delete the link by clicking on the **Get Link**
-  button and then selecting **delete**.
+  The public link does not expire.  If you want to stop submissions from anonymous users you can delete the link by selecting **Get Link**
+  and then **delete**.
