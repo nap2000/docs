@@ -219,6 +219,10 @@ To stop a person being picked out, counts from 1 to 4 are shown as **<5**.  Wher
 other counts, for example from the total answered, one of the other counts is shown as **hidden** as well.  Number and date
 figures are only shown when 5 or more answered.
 
+Counting a large survey takes time, so the frequencies are kept for 10 minutes and the time they were counted is shown.
+Changes made since then appear when they are next counted.  The median is not shown for more than 1,000,000 records.  If the
+server is busy counting for other people, or counting takes more than two minutes, a message asks you to try again later.
+
 With **Frequencies** on, **Create PDF** and the DDI export include the frequencies.  In the DDI export they are written as
 summary statistics and category frequencies, and hidden counts are left out.  The codebook in the download dialog does not
 include them.
