@@ -23,8 +23,20 @@ Release Pending.  Not available for download.
     choice, how many answered, and figures for numbers and dates, over the records the user can see, with small counts
     hidden.  See :ref:`codebook` and :ref:`codebook-frequencies`.
 
+    *   The codebook in the download dialog of the forms page is the same PDF, in portrait or landscape.
+    *   The separate codebook program is no longer used.  Upgrading removes ``codebook.jar`` and ``gettemplate.sh`` from
+        ``/smap_bin``.
+
 #.  On the forms page the buttons for each survey are now in an **Actions** menu: open the web form, codebook, get link
     and download.  The **Actions** button is highlighted for surveys that have a public link.
+
+#.  Screen readers can name every column of the tables in the console, analysis, tasks, campaigns, contacts, logs and
+    administration pages.  Columns that hold buttons, and the filters under the columns, now have labels.
+
+#.  The French, Portuguese, Ukrainian, Arabic and Hindi translations are complete.
+
+#.  In the change history of a survey, the file of an XLS Form uploaded before February 2025 is listed without a link, as
+    the file was not kept.
 
 26.12.01
 --------
