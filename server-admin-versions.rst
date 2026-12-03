@@ -38,10 +38,10 @@ Release Pending.  Not available for download.
 #.  In the change history of a survey, the file of an XLS Form uploaded before February 2025 is listed without a link, as
     the file was not kept.
 
-26.12.01
+26.12.02
 --------
 
-Release Pending.  Not available for download.
+`Download 26.12.02 <https://smap-code.s3.us-east-1.amazonaws.com/os_smap_26_12_02_8393.tgz>`_
 
 #.  Editing a record that has repeating groups no longer adds the existing rows again.  Previously, each time a record was
     edited in WebForms, updated by a task, or updated by a later survey in a case management process, the rows of its
@@ -182,7 +182,7 @@ Release Pending.  Not available for download.
 26.11.04
 --------
 
-`Download 26.10.04 <https://smap-code.s3.us-east-1.amazonaws.com/os_smap_26_11_04_7101.tgz>`_
+`Download 26.11.04 <https://smap-code.s3.us-east-1.amazonaws.com/os_smap_26_11_04_7101.tgz>`_
 
 #.  The installation scripts should work on additional linux distros including
 
