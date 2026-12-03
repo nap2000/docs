@@ -192,6 +192,37 @@ then **Codebook**.  The codebook opens in a new browser tab.
 **Create PDF** downloads the codebook as a PDF.  The codebook option in the download dialog creates the same PDF, in
 portrait or landscape.
 
+.. _codebook-frequencies:
+
+Frequencies
+^^^^^^^^^^^
+
+Turn on **Frequencies** to add figures from the collected data to the codebook.  They need the **Analyst** or **View Data**
+security group, see :ref:`security-groups`.
+
+*  The number of records and the time of the latest upload.  Each repeat shows how many rows it has.
+*  For each question, how many answered and how many are missing.  A question that was not asked because of its relevance
+   counts as missing.
+*  For a select question, the count and percentage for each choice.  The percentage is of those that answered, so for a
+   select multiple question they can add up to more than 100%.  Answers to a select one question that are not one of its
+   choices are counted as other values.
+*  For a number, the minimum, maximum, mean, median and standard deviation.
+*  For a date or time, the earliest and latest.
+*  For text, only how many answered.  Answers are never shown.
+
+Only the records you can see are counted: the row filters of your roles apply, only your own records are counted if you can
+only view your own data, and deleted records are left out.  A
+question your roles do not let you see shows "Not shown for your role".  The rows of a repeat are counted when the record
+they belong to is counted.
+
+To stop a person being picked out, counts from 1 to 4 are shown as **<5**.  Where such a count could be worked out from the
+other counts, for example from the total answered, one of the other counts is shown as **hidden** as well.  Number and date
+figures are only shown when 5 or more answered.
+
+With **Frequencies** on, **Create PDF** and the DDI export include the frequencies.  In the DDI export they are written as
+summary statistics and category frequencies, and hidden counts are left out.  The codebook in the download dialog does not
+include them.
+
 **Export** downloads the codebook in a standard format that other tools can read.  The variables are the columns of the
 data as exported to CSV, including columns added by the server and one column per choice for select multiple questions that
 are not compressed.

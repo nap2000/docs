@@ -19,7 +19,9 @@ Release Pending.  Not available for download.
 #.  Codebooks are created by the server from the survey and are shown as a page before being downloaded.  Open one from
     **Actions** on the forms page or from **File** in the survey editor.  The page can be searched, shows one language at a
     time, describes the values each question can hold and can be downloaded as a PDF, or exported as DDI Codebook 2.5 or
-    a Frictionless Data Package for use in other tools.  See :ref:`codebook`.
+    a Frictionless Data Package for use in other tools.  Frequencies of the collected data can be added: counts for each
+    choice, how many answered, and figures for numbers and dates, over the records the user can see, with small counts
+    hidden.  See :ref:`codebook` and :ref:`codebook-frequencies`.
 
 #.  On the forms page the buttons for each survey are now in an **Actions** menu: open the web form, codebook, get link
     and download.  The **Actions** button is highlighted for surveys that have a public link.
