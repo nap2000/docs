@@ -42,6 +42,13 @@ Release Pending.  Not available for download.
     was submitted in.  A redacted media answer is shown as ``[REDACTED]`` in the console, exports and the API, not as a
     broken link, and stays redacted when data is restored.  See :ref:`rtbf`.
 
+#.  When a survey is erased or its results are deleted, a record of the erasure, a summary of each case and the case
+    history without its answers are kept, for 7 years by default, set in the server settings.  Organisation administrators can see them from **Reports** >
+    **Erased data** on the Logs page.  See :ref:`erased-data`.
+
+    *   **Check before upgrading:** erasing and deleting results no longer delete the record history, it is kept
+        without its content.  Erasures made before the upgrade are not in the audit.
+
     *   **Check before upgrading:** this applies to redactions made after the upgrade.  Records redacted before then
         keep their history and files.
 

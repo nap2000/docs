@@ -155,6 +155,29 @@ If the S3 bucket keeps versions of files, earlier versions stay until the bucket
 
 This final step will be disabled unless the option to enable redactions is set in the :ref:`other-settings` tab of the settings page.
 
+.. _erased-data:
+
+Audit of Erased Data
+--------------------
+
+When a survey is erased, by hand or automatically, or its results are deleted, the server keeps a record that it
+happened (27.01+).  It keeps the fact and not the content:
+
+- **The erasure** - the survey, the tables and the number of records, cases and events erased, how it was erased and
+  who erased it and when.  It holds no record data.
+- **A summary of each case** that had history - when it was created and closed, the status that closed it, its
+  owners as user ids, and how many events of each type it had.  The case's key is not kept, as keys are often names or
+  identity numbers.
+- **The history of each case** - what happened, when and who did it, and which questions changed, but not the
+  values, message text or addresses, task details or notification content.
+
+Redactions for a data subject made with the :ref:`right to be forgotten <rtbf>` are also recorded, without saying who
+they were about.
+
+Organisation administrators can view this audit from **Reports** > **Erased data** on the Logs page.  Each view is
+recorded in the log.  The audit cannot be changed or deleted, and is removed 7 years after the erasure, or when the
+organisation is deleted.  The number of years can be changed in the :ref:`server-settings`.
+
 .. _data-retention:
 
 Data Retention

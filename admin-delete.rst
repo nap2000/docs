@@ -141,6 +141,9 @@ change your mind and want to get the data back.
   Erased surveys can only be restored from data backups which requires work by IT operations.  
   So it won't happen unless you have a support contract.
 
+A record of the erasure, a summary of each case and its history without the answers are kept (27.01+).
+See :ref:`erased-data`.
+
 Purging Backups
 ---------------
 
