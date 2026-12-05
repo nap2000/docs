@@ -6,6 +6,13 @@ Application Change History
 .. contents::
  :local:
 
+26.12.04
+--------
+
+`Download 26.12.04 <https://smap-code.s3.us-east-1.amazonaws.com/os_smap_26_12_04_6946.tgz>`_
+
+#.  Security Fixes
+
 26.12.02
 --------
 
