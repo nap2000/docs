@@ -38,6 +38,13 @@ Release Pending.  Not available for download.
 #.  In the change history of a survey, the file of an XLS Form uploaded before February 2025 is listed without a link, as
     the file was not kept.
 
+#.  The right to be forgotten redaction also removes the answers from the record's history, its files and the files it
+    was submitted in.  A redacted media answer is shown as ``[REDACTED]`` in the console, exports and the API, not as a
+    broken link, and stays redacted when data is restored.  See :ref:`rtbf`.
+
+    *   **Check before upgrading:** this applies to redactions made after the upgrade.  Records redacted before then
+        keep their history and files.
+
 26.12.04
 --------
 

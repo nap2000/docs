@@ -137,6 +137,22 @@ Only the checked rows are redacted. Redaction cascades to any child (repeat) for
 linked to the selected parent records. All redaction actions are audit-logged at
 the organisation level.
 
+The same answers are also removed from the other places the server keeps them (27.01+):
+
+- **History** - the record's events keep what happened, when and who did it, and which questions changed, but not the
+  values, message text or addresses, task details or notification content.  The record's :ref:`Timeline <console_history>`
+  shows these events with *Details removed for data protection*.
+- **Files** - the files of media questions flagged as personal data, their thumbnails, and the files sent with
+  notifications and email replies of the record are deleted, from the server and from S3 if it is used.
+- **Submissions** - in the files the record was submitted in, the answers to personal data questions are replaced with
+  ``[REDACTED]``.  The files are kept so that data can still be restored from them.  The audit file of the submission is
+  deleted, and so is the raw audit kept with the record, as these can hold earlier answers.
+
+A redacted photo, audio, video or file answer is shown as ``[REDACTED]`` in the console, exports and the API, rather
+than as a link, and stays redacted if the survey's data is restored from its submissions.
+
+If the S3 bucket keeps versions of files, earlier versions stay until the bucket's own rules remove them.
+
 This final step will be disabled unless the option to enable redactions is set in the :ref:`other-settings` tab of the settings page.
 
 .. _data-retention:
