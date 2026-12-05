@@ -38,6 +38,13 @@ Release Pending.  Not available for download.
 #.  In the change history of a survey, the file of an XLS Form uploaded before February 2025 is listed without a link, as
     the file was not kept.
 
+26.12.04
+--------
+
+`Download 26.12.04 <https://smap-code.s3.us-east-1.amazonaws.com/os_smap_26_12_04_6946.tgz>`_
+
+#.  Security Fixes
+
 26.12.02
 --------
 
