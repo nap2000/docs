@@ -178,6 +178,32 @@ Organisation administrators can view this audit from **Reports** > **Erased data
 recorded in the log.  The audit cannot be changed or deleted, and is removed 7 years after the erasure, or when the
 organisation is deleted.  The number of years can be changed in the :ref:`server-settings`.
 
+.. _legal-hold:
+
+Legal Hold
+----------
+
+A legal hold keeps data that may be needed for a legal matter, an investigation or an audit (27.01+).  It can be placed on
+a whole survey bundle, or on one case.  While a hold is in place nothing it covers can be erased or redacted:
+
+- the survey cannot be erased, by hand, automatically after it was deleted, or by deleting its project
+- the survey's results cannot be deleted
+- a held case cannot be redacted with the :ref:`right to be forgotten <rtbf>`, and nothing in a held bundle can be
+
+Records can still be edited, deleted and restored, as each change is kept in the record's history.  A hold on one case
+stops the results of its survey being deleted, as that would erase the case too.
+
+Holds are placed and released by **security managers**.  Each needs a reason, such as the matter it is held for, and
+the release can have one too.  A released hold is kept, with who placed and released it and when.
+
+- **A bundle** - open the case settings page for a survey of the bundle and select the **Legal hold** tab.  The tab
+  lists the bundle's holds, current and released, and a hold can be released from there.
+- **A case** - in the console select the record and choose **Legal hold**.  The hold and its release are shown in the
+  case's **Timeline**.
+
+A survey whose bundle, or one of whose cases, is held is marked on the forms page and the Operations page, and the
+console shows when the bundle is held.  Placing and releasing a hold is recorded in the :ref:`logs`.
+
 .. _data-retention:
 
 Data Retention

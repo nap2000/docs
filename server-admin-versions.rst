@@ -46,6 +46,11 @@ Release Pending.  Not available for download.
     history without its answers are kept, for 7 years by default, set in the server settings.  Organisation administrators can see them from **Reports** >
     **Erased data** on the Logs page.  See :ref:`erased-data`.
 
+#.  A legal hold can be placed on a survey bundle or on one case.  While it is in place the data cannot be erased,
+    the survey's results deleted or the case redacted, including automatic erasure of a deleted survey.  Holds are placed
+    and released by security managers from the **Legal hold** tab of the case settings page, or the **Legal hold** button
+    in the console, and are marked on the forms page, the console and the Operations page.  See :ref:`legal-hold`.
+
     *   **Check before upgrading:** erasing and deleting results no longer delete the record history, it is kept
         without its content.  Erasures made before the upgrade are not in the audit.
 
