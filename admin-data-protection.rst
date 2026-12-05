@@ -209,11 +209,27 @@ console shows when the bundle is held.  Placing and releasing a hold is recorded
 Data Retention
 --------------
 
-.. note::
+A survey bundle can keep its cases for a set number of months and then dispose of them automatically (27.01+).  Set
+it on the **Settings** tab of the case settings page:
 
-   Automated retention and purge is **not yet available**. Records can be deleted
-   manually using the :ref:`delete-restore` tools. Configurable retention policies
-   with automatic purging are planned for a future release.
+- **Keep cases for (months)** - how long a case is kept after it is closed.  For a bundle without case statuses the
+  time is counted from the record's last submission.  A record that was deleted is counted from its last submission
+  too.  Leave it empty to keep cases for ever.
+- **At the end of the retention period** - what happens to the case:
+
+  - **Delete** removes every version of the record, its sub form records, its files and its submissions.  A restore
+    of the survey's data does not bring it back.
+  - **Anonymise** keeps the record and replaces the answers to questions flagged as :ref:`personal data
+    <pii-question-flags>` with ``[REDACTED]``, as the :ref:`right to be forgotten <rtbf>` does.  Other answers are
+    kept, so the case can still be counted and reported on.  The case is not disposed of again.
+
+Either way the case's history keeps what happened and loses the content, as for the :ref:`audit of erased data
+<erased-data>`, and each disposal is listed in **Reports** > **Erased data** on the Logs page.
+
+Cases are disposed of once a day, at most 500 cases of a bundle at a time.  A case or bundle under :ref:`legal hold
+<legal-hold>` is kept until the hold is released.  The settings page shows how many cases are due now and within 30
+days, and when the last disposal was.  Saving a new or shorter retention period, or a change to what happens,
+first says how many cases will be disposed of at the next run.  Disposal cannot be undone.
 
 .. _cookie-compliance:
 

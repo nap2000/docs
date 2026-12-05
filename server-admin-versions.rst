@@ -51,6 +51,10 @@ Release Pending.  Not available for download.
     and released by security managers from the **Legal hold** tab of the case settings page, or the **Legal hold** button
     in the console, and are marked on the forms page, the console and the Operations page.  See :ref:`legal-hold`.
 
+#.  A survey bundle can keep its cases for a set number of months after they close, or after their last submission
+    for a bundle without case statuses, and then delete or anonymise them automatically.  Set it on the **Settings** tab
+    of the case settings page.  Cases under legal hold are kept.  See :ref:`data-retention`.
+
     *   **Check before upgrading:** erasing and deleting results no longer delete the record history, it is kept
         without its content.  Erasures made before the upgrade are not in the audit.
 
