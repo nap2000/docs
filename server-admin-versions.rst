@@ -55,6 +55,10 @@ Release Pending.  Not available for download.
     for a bundle without case statuses, and then delete or anonymise them automatically.  Set it on the **Settings** tab
     of the case settings page.  Cases under legal hold are kept.  See :ref:`data-retention`.
 
+#.  How long the log and user trails are kept are server settings, applied each day rather than when the server is
+    upgraded.  Archived log entries are deleted after 7 years by default, previously they were kept for ever.  See the
+    Security section of :ref:`server-settings`.
+
     *   **Check before upgrading:** erasing and deleting results no longer delete the record history, it is kept
         without its content.  Erasures made before the upgrade are not in the audit.
 
