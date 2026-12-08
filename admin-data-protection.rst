@@ -154,6 +154,8 @@ than as a link, and stays redacted if the survey's data is restored from its sub
 If the S3 bucket keeps versions of files, earlier versions stay until the bucket's own rules remove them.
 
 This final step will be disabled unless the option to enable redactions is set in the :ref:`other-settings` tab of the settings page.
+The search can still be used when it is off.  Turn it on only when the organisation is ready to act on requests, as a
+redaction cannot be undone.
 
 .. _erased-data:
 
