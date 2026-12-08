@@ -58,6 +58,11 @@ Release Pending.  Not available for download.
 #.  Cases can be linked to each other, as related, duplicate or parent and child, in the same survey or in different
     surveys.  Use the **Links** tab of a case in the console.  See :ref:`cm-links`.
 
+#.  People index: set which questions of a survey bundle hold the people its cases mention and find the same person
+    across cases.  The same id number or phone joins people, similar names are suggested to confirm or reject.  Set the
+    roles on the **People** tab of the case settings page, and search from **People** in the console menu.  See
+    :ref:`cm-people`.
+
 #.  Security fix: the OWASP Java HTML Sanitizer library is updated from version 20220608.1 to 20261110.1.  This fixes
     CVE-2025-66021, a cross-site scripting issue where HTML containing ``noscript`` and ``style`` tags could get past the
     sanitizer.  Smap's sanitizer settings do not allow those tags, so the issue could not be triggered in Smap.

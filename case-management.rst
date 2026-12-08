@@ -12,6 +12,7 @@ Case Management
   cm-assign.rst
   cm-references.rst
   cm-links.rst
+  cm-people.rst
   cm-complete.rst
   cm-device.rst
   keys.rst
