@@ -97,7 +97,15 @@ Case Management
   :ref:`Connect WhatsApp directly to Meta without a messaging provider<whatsapp-meta>`, 26.10
   :ref:`References that give users read only access to a case<cm-references>`, 26.06
   :ref:`An operations monitor showing workload; trends; overdue work and the performance of units<operations>`, 26.06
-  :ref:`A report of operational issues to fix, such as unreviewed conflicts and failing notifications<operational-issues>`, 26.12
+  :ref:`A report of operational issues to fix; such as unreviewed conflicts and failing notifications<operational-issues>`, 26.12
+  :ref:`Assign a case to more than one person<multiple_assignees>`, 26.12
+  :ref:`Conflicting updates are merged; answers changed by two people are kept for review<console_conflicts>`, 26.12
+  :ref:`Several statuses can close a case; a case reopens when its status moves back to an open value<case_reopen>`, 26.12
+  :ref:`A timeline of everything that has happened to a case<console_timeline>`, 26.12
+  :ref:`Link cases as related; duplicate or parent and child<cm-links>`, 27.01
+  :ref:`Find the same person across cases with a people index<cm-people>`, 27.01
+  :ref:`Legal hold on a survey bundle or a single case<legal-hold>`, 27.01
+  :ref:`Delete or anonymise cases automatically after a retention period<data-retention>`, 27.01
 
 
 Security
