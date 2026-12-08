@@ -11,6 +11,7 @@ Case Management
   console_module.rst
   cm-assign.rst
   cm-references.rst
+  cm-links.rst
   cm-complete.rst
   cm-device.rst
   keys.rst
