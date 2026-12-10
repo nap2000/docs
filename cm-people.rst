@@ -61,8 +61,13 @@ must pass your roles' row filters.  Cases you cannot see are counted but not sho
 Suggestions
 -----------
 
-A person's page lists suggestions that they are somebody else too.  Select **Same person** to join them, or
-**Different** so they are never suggested or joined again.  Suggestions also appear on the **Issues** page.
+A person's page lists, under **May be the same person as**, the other people with a similar name.  Each shows the
+role, date of birth, form and record of the cases they are in, so you can judge whether they are the same.  Select the
+name to see that person, **Same person** to join them, or **Different** so they are never suggested or joined again.
+Suggestions also appear on the **Issues** page.
+
+The person you are looking at is not listed among their own suggestions: a name found in three cases shows two
+suggestions.
 
 If two different people have been joined, select **Separate** next to the case where they are somebody else.  That
 mention becomes a new person and is not joined to the first again.
