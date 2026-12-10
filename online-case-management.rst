@@ -26,6 +26,8 @@ On the settings tab specify:
 *  The status value that indicates that the case is complete
 *  Allow multiple assignees (26.12.01+).  Let a case be assigned to more than one person at a time, or to everyone in
    a role.  Escalations then add people rather than replacing them.  See :ref:`multiple_assignees`.
+*  Give access to linked cases (27.01+).  The people a case is assigned to can also view the cases it is linked to as
+   related, parent or child.  See :ref:`cm-linked-access`.
 
 
 .. figure::  _images/case1.jpg

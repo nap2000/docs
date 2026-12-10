@@ -56,7 +56,9 @@ Release Pending.  Not available for download.
     of the case settings page.  Cases under legal hold are kept.  See :ref:`data-retention`.
 
 #.  Cases can be linked to each other, as related, duplicate or parent and child, in the same survey or in different
-    surveys.  Use the **Links** tab of a case in the console.  See :ref:`cm-links`.
+    surveys.  Use the **Links** tab of a case in the console.  See :ref:`cm-links`.  With **Give access to linked
+    cases** on in the case settings, the people a case is assigned to can also view its linked cases.  See
+    :ref:`cm-linked-access`.
 
 #.  People index: set which questions of a survey bundle hold the people its cases mention and find the same person
     across cases.  The same id number or phone joins people, similar names are suggested to confirm or reject.  Set the

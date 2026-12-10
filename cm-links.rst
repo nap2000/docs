@@ -52,6 +52,27 @@ When a case is deleted at the end of its retention period, or the survey's data 
 that is anonymised at the end of its retention period keeps its links.
 A legal hold on one case does not extend to the cases linked to it.
 
+.. _cm-linked-access:
+
+Access to linked cases
+----------------------
+
+Turn on **Give access to linked cases** in the bundle's case settings, see :ref:`case-management-config`, so that the
+people a case is assigned to can also view the cases it is linked to as related, parent or child.  It works in both
+directions, and duplicates give no access.  The setting belongs to the bundle of the assigned case: with it on for
+the bundle of a committal but not for the bundle of a bail application, the person assigned the committal can view
+the bail application but not the other way round.
+
+*  The linked case is given to them as a read only reference, see :ref:`cm-references`.
+*  Only people who can already see the linked case get the reference: its survey must be in one of their projects and
+   the case must pass their roles' row filters.
+*  The reference is taken away when the case is reassigned or closed, the link is removed or the setting is turned off,
+   and given again when it is reopened or the setting turned back on.
+*  Giving and taking away the reference is added to the linked case's timeline.  In :ref:`operations` the person is
+   shown under **Who has this case** as *via link from* the linked case's survey.
+*  References added by hand are not changed.  A reference from a link that is removed by hand comes back the next time
+   the case or its links change.
+
 Who can link cases
 ------------------
 
