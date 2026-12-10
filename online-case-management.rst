@@ -49,6 +49,15 @@ Each alert has:
 
 *  A name
 *  An interval after the case is created when the alert will be raised
+*  What the interval is timed from (requires SmapServer 27.01):
+
+   *  **When the case was opened or reopened**.  The alert is raised once
+   *  **The last activity on the case**.  Activity is a change, an assignment, a task or a message received.  Alerts,
+      notifications and messages sent by the server are not activity.  The alert is raised again after each new spell
+      with no activity, so it can be used for cases that have gone quiet
+
+*  **Only cases nobody is assigned to** (requires SmapServer 27.01).  If ticked the alert is raised only while nobody is
+   assigned to the case
 *  A filter (Optional from release 23.09). If specified this restricts the records that will generate the alert
 
 .. figure::  _images/case2.jpg

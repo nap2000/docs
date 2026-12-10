@@ -79,6 +79,10 @@ Release Pending.  Not available for download.
     *   **Check before upgrading:** this applies to redactions made after the upgrade.  Records redacted before then
         keep their history and files.
 
+#.  A case alert can be timed from the last activity on the case, rather than from when it was opened, and is then raised
+    again after each new spell with no activity.  An alert can also be limited to cases that nobody is assigned to.  The
+    AI assistant's case settings show both.  See :ref:`case-management-config`.
+
 26.12.04
 --------
 
