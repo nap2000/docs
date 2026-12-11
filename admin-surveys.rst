@@ -192,6 +192,31 @@ then **Codebook**.  The codebook opens in a new browser tab.
 **Create PDF** downloads the codebook as a PDF.  The codebook option in the download dialog creates the same PDF, in
 portrait or landscape.
 
+.. _codebook-bundle:
+
+Bundle Codebook
+^^^^^^^^^^^^^^^
+
+Requires Smap Server version 27.01+.
+
+The surveys of a bundle share their records, see :ref:`survey-bundles`.  A bundle codebook describes the record as a whole:
+the questions of every survey in the bundle that you can see, each listed once.  It is the one place to see all of a
+bundle's questions together and where its surveys differ.
+
+When a survey is in a bundle the codebook page shows **Codebook for**.  Select **Whole bundle**.
+
+*  Questions are matched by the column they are stored in, so a question in several surveys is listed once.  Each form,
+   the main form and each repeat, has its own section.
+*  A question that is not in every survey shows the surveys it is in.  A question with no list of surveys is in all of them.
+*  A question is shown as most of the surveys that include it have it.  If some surveys have a different label, type or
+   rule, such as a different relevance or constraint, they are listed under it with what is different.
+*  Choices are matched by their value.  A choice that only some surveys offer shows those surveys, and a choice with a
+   different label in some surveys shows the other labels and the surveys that use them.
+*  Surveys in the bundle that you do not have access to are left out, and the page says how many.
+
+**Create PDF**, **Export** and **Frequencies** all work on the bundle codebook.  The frequencies are the same as for each
+survey of the bundle, as they count the bundle's records.
+
 .. _codebook-frequencies:
 
 Frequencies
