@@ -89,6 +89,12 @@ Release Pending.  Not available for download.
     again after each new spell with no activity.  An alert can also be limited to cases that nobody is assigned to.  The
     AI assistant's case settings show both.  See :ref:`case-management-config`.
 
+#.  A change made in the console is refused if somebody else changed one of the same answers since the record was
+    opened.  Previously the later save replaced the other person's change.  See :ref:`console_conflicts`.
+
+#.  A closed case is never escalated by a notification.  Escalations in a case's history name the case by its key
+    rather than its instance id.
+
 #.  The emailed operations summary has a **People** sheet with each person's open cases and tasks, how many are overdue
     and the age of their oldest.
 
