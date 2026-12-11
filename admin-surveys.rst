@@ -210,7 +210,8 @@ security group, see :ref:`security-groups`.
 *  For a date or time, the earliest and latest.
 *  For text, only how many answered.  Answers are never shown.
 
-Only the records you can see are counted: the row filters of your roles apply, only your own records are counted if you can
+Surveys in a bundle share their records, so the figures for each survey in the bundle are for all of the bundle's records,
+the same records the console shows for any of its surveys.  Only the records you can see are counted: the row filters of your roles apply, only your own records are counted if you can
 only view your own data, and deleted records are left out.  A
 question your roles do not let you see shows "Not shown for your role".  The rows of a repeat are counted when the record
 they belong to is counted.
