@@ -270,14 +270,15 @@ holds, coloured from blue for the area with the fewest records to red for the ar
 
    Record Heatmap on a hexagonal grid
 
-Two kinds of area can be used:
+Three kinds of area can be used:
 
 *  **Hex grids** - a grid of equal sized hexagons that you create over part of the map
 *  **Polygons** - the shapes recorded by a geoshape question in the survey, or in another survey
    in its bundle, such as the boundaries of farms, villages or districts
+*  **Map overlays** - polygons uploaded in Shared Resources, such as provinces or districts (27.01+)
 
 Each record is placed using the panel's location question, the one selected for the map in the
-panel's settings.
+panel's settings, or for a map overlay by an answer that names the area.
 
 Choosing the Regions
 ^^^^^^^^^^^^^^^^^^^^
@@ -332,6 +333,24 @@ surveys that you have access to are listed.
 *  Deleted (bad) records are not used as shapes.
 *  If your roles restrict the records you can see in the survey that holds the shapes, only the
    shapes in those records are used.
+
+.. _dashboard-region-overlays:
+
+Using Map Overlays
+^^^^^^^^^^^^^^^^^^
+
+Requires Smap Server version 27.01+.
+
+Map overlays are uploaded in Shared Resources (:ref:`map-overlays`) and are listed under **Map overlays** in
+**Group by**.  When one is selected, set **Match by**:
+
+*  **Location** - records are placed by the panel's location question, as for the other areas.
+*  a question - records are placed in the area whose name is the answer, ignoring upper or lower case and spaces at
+   either end.  For example a ``province`` question whose choices are the province names.  The survey does not need
+   a location question, so a map can be shown for data that has no GPS.
+
+Records whose location is outside every area, or whose answer names no area, are left out.  A record is counted in
+one area only, even where areas overlap.
 
 Colours and Details
 ^^^^^^^^^^^^^^^^^^^

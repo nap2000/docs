@@ -11,6 +11,12 @@ Application Change History
 
 Release Pending.  Not available for download.
 
+#.  Map overlays.  Polygons such as provinces or districts can be uploaded as GeoJSON or CSV in a new **Map overlays**
+    tab in Shared Resources, and dashboard maps can group their records by them, either by location or by matching an
+    answer to the name of each polygon.  The second needs no GPS in the data.  An overlay can be downloaded as GeoJSON
+    to upload into another organisation.  See :ref:`map-overlays` and
+    :ref:`dashboard-region-overlays`.
+
 #.  Modules can be hidden from a user.  On the users page an administrator can untick modules to remove them from the
     user's **Modules** menu, and choose the module the user starts in after logging on.  Both can also be set in the
     users spreadsheet with the ``hidden_modules`` and ``start_module`` columns.  This only changes the menus; the user's
@@ -82,6 +88,9 @@ Release Pending.  Not available for download.
 #.  A case alert can be timed from the last activity on the case, rather than from when it was opened, and is then raised
     again after each new spell with no activity.  An alert can also be limited to cases that nobody is assigned to.  The
     AI assistant's case settings show both.  See :ref:`case-management-config`.
+
+#.  The emailed operations summary has a **People** sheet with each person's open cases and tasks, how many are overdue
+    and the age of their oldest.
 
 26.12.04
 --------

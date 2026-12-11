@@ -173,5 +173,5 @@ An **Operations Summary** can be emailed on a schedule. It is configured as an
 ordinary periodic email notification: when editing a periodic email
 notification, choose *Operations Summary* as the report instead of a survey
 report. The digest is an XLSX workbook with sheets for the KPIs, the units (RAG),
-the at-risk records (overdue and stale) and the open alerts, and is sent to the
+each person's open work (27.01+, as in the **By person** view), the at-risk records (overdue and stale) and the open alerts, and is sent to the
 notification's recipients on its schedule.

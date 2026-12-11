@@ -156,6 +156,46 @@ again as devices download the new file.
   starting again, and a layer already on the device is never fetched twice.  A phone user who needs a layer sooner can
   start the download over mobile data from **Settings** then **Maps** in FieldTask.
 
+.. _map-overlays:
+
+Map Overlays
+------------
+
+Requires Smap Server version 27.01+.
+
+A map overlay is a set of named polygons, such as provinces, districts or wards, that dashboard map panels can group
+their records by (:ref:`dashboard-region-overlays`).  Overlays belong to the organisation and can be used by any
+survey in it.  Analysts and administrators can add, change and delete them.
+
+Select the **Map overlays** tab and then **Add Map Overlay**.  Enter a name and choose the file:
+
+*  **GeoJSON** - a FeatureCollection of Polygon or MultiPolygon features.  Each feature's properties are kept.
+*  **CSV** - one row for each polygon, with a column named ``geometry`` (or ``wkt``, ``geom``, ``the_geom``, ``shape``, ``polygon`` or ``geojson``)
+   holding the polygon as WKT or GeoJSON.  The other columns are the polygon's properties.
+
+Coordinates must be longitude and latitude (WGS84, EPSG:4326), as most boundary files downloaded from the web are.  A
+file can be up to 20 MB and have up to 5,000 polygons.  Points and lines in the file are ignored.
+
+After the file is uploaded, set:
+
+*  **Name property** - the property holding each polygon's name.  When a dashboard map matches records by an answer,
+   this is the value compared with the answer, ignoring upper or lower case and spaces at either end.
+*  **Label property** - the property shown as each polygon's name on the map.  This is often the same property.
+
+A preview of the polygons is shown, with each polygon's label when you hover over it.  To replace the polygons, edit
+the overlay and choose a new file.  Leave the file empty to change only the name, description or properties.
+
+Select the download button to save an overlay as a GeoJSON file, for example to upload it into another organisation.
+The file has the polygons at full detail and the properties they were uploaded with.
+
+Deleting an overlay resets any map panel grouped by it to show points.
+
+.. note::
+
+  Boundary files for most countries are available from `geoBoundaries <https://www.geoboundaries.org>`_ and the
+  `Humanitarian Data Exchange <https://data.humdata.org>`_.  Use a simplified version where one is offered, as the
+  detail of a full boundary file is not needed on a dashboard.  Record the source and its licence in the description.
+
 Locations
 ---------
 
