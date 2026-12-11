@@ -89,6 +89,9 @@ Release Pending.  Not available for download.
     again after each new spell with no activity.  An alert can also be limited to cases that nobody is assigned to.  The
     AI assistant's case settings show both.  See :ref:`case-management-config`.
 
+#.  Operational issues: people who may be the same person are one issue for the group rather than one for each pair.
+    A conflicting update is listed under the survey it was saved in and names the case by its key.
+
 #.  A change made in the console is refused if somebody else changed one of the same answers since the record was
     opened.  Previously the later save replaced the other person's change.  See :ref:`console_conflicts`.
 
