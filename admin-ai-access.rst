@@ -10,6 +10,8 @@ Smap can be used by an AI client such as Claude Code, which connects to the serv
 behalf: answering questions about your data, changing surveys, managing users and projects. This page
 explains how to connect one and how to take that access away again.
 
+AI access is available from Smap Server version 27.01.
+
 What an AI client can and cannot do
 -----------------------------------
 
@@ -30,7 +32,7 @@ role, removing somebody's account - these stop and ask first, and say what canno
 What you can ask it to do
 -------------------------
 
-The AI is given around eighty tools, and picks the ones it needs from what you ask. You do not call
+The AI is given around a hundred tools, and picks the ones it needs from what you ask. You do not call
 them yourself. Broadly they cover:
 
 **Your data**
@@ -47,7 +49,8 @@ them yourself. Broadly they cover:
 
 **Your processes**
   Tasks, cases and the rules that pass work from one person to the next, including drawing the whole
-  workflow so you can see what a submission sets off and where it branches.
+  workflow so you can see what a submission sets off and where it branches. It can also link cases
+  to each other and find the same person across cases.
 
 **Your organisation**
   Users, projects, roles and groups. Reading them needs the Administration permission, and an
@@ -56,9 +59,13 @@ them yourself. Broadly they cover:
   Access control permission as well, which your server may withhold from every client whoever is
   asking.
 
+**Dashboards**
+  Listing dashboards, and adding, changing and removing the charts and tables on them.
+
 **How things are going**
   Outstanding work across the organisation, what has happened recently, monthly usage, and finding
-  everything held about one person for a subject access request.
+  everything held about one person for a subject access request. An administrator can also read and
+  set retention periods, and a security manager can place or release a legal hold.
 
 There are some things it deliberately cannot do, listed above, and a few more: it cannot export a
 file, read or change your mail settings or keys, or switch its own access on.
@@ -71,7 +78,7 @@ Two things have to be true, and both are somebody else's to arrange:
 #.  **The MCP server has to be switched on.** It is off on every Smap server until a server owner
     turns it on. If you run your own server, see :ref:`ai-server-admin`. If you are on one of our
     hosted servers, or on a server somebody else administers, ask them to switch it on.
-#.  **You need the mcp access security group.** Only a server owner can grant it, and only while the
+#.  **You need the AI Access security group.** Only a server owner can grant it, and only while the
     MCP server is on.
 
 If either is missing the connection fails and the address behaves as though it does not exist. That
@@ -182,7 +189,7 @@ If a client will not connect
 Worth checking in this order:
 
 - **Nothing responds and the address appears not to exist.** Either the MCP server is switched off,
-  or you do not have the **mcp access** group. Both look the same on purpose. Ask whoever
+  or you do not have the **AI Access** group. Both look the same on purpose. Ask whoever
   administers your server.
 - **Your client asks for an SSE or a WebSocket address.** It supports only the older transport. Use
   a bridge as described above, or a different client.
@@ -223,7 +230,7 @@ permission.
 Taking access away
 ------------------
 
-Settings, then **AI access**. The page lists every application that can currently act as you, when
+Open the user menu at the top right of any page, then **AI access**. The page lists every application that can currently act as you, when
 you first allowed it, and when it was last used.
 
 **Self registered** beside an application means it registered itself with your server. Anyone can do
@@ -242,7 +249,7 @@ A security manager, an organisation administrator or a server owner sees everybo
 organisation on the **AI access** page, not just themselves. Each row is an application that can act
 as that person, with their permissions, until somebody withdraws it.
 
-Granting somebody the **mcp access** group is done from user management, and only a server owner can
+Granting somebody the **AI Access** group is done from user management, and only a server owner can
 do it. Taking it away stops their AI clients immediately.
 
 The page also mints a token for something that has no browser to sign in with - a script, a scheduled
