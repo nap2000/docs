@@ -104,6 +104,7 @@ Specify the security groups that they user belongs to. These include:
 *  Manage Tasks: Can create and manage tasks
 *  Organisational Admin:  Can create organisations and move between them
 *  Security Manager:  Can create and assign security roles
+*  Template Data Submit:  Can send report files in the Ingest module, see :ref:`ingest` (v27.01+)
 *  View Data.  Can view data but not modify it
 *  View Own Data.  Can view their own data, that is data records that they submitted
 

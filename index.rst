@@ -50,6 +50,7 @@ iteration, better decisions, and greater program impact.
   reports.rst
   console_module.rst
   workflow_module.rst
+  ingest.rst
   campaigns.rst
   pdf-data-record.rst
   apis.rst

@@ -142,4 +142,5 @@ Connectivity
   :ref:`Call web hooks when an event happens such as a data submission or data is updated.<webhooks>`, 21.05
   :ref:`sharepoint`, 26.05
   :ref:`Send aggregate data to DHIS2 and use its organisation units and option sets in forms<dhis2>`, 26.09
+  :ref:`Load report files (xlsx; csv or fillable pdf forms) into one or more surveys; creating or updating records by a key<ingest>`, 27.01
 
