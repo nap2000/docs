@@ -43,7 +43,9 @@ it waits.  The status of an upload is one of:
 *  **Applied** - the records have been saved; the list shows how many were created and how many updated
 *  **Failed** - nothing was saved; select the upload to see each problem with its row and column
 
-Select an upload to see its details and to download the file as it was sent.
+Select an upload to see its details and to download the file as it was sent.  Files are deleted after the number of
+days set by the server's **Days report files are kept** setting, 365 by default, see :ref:`server-settings`.  The upload
+stays in the list, marked ``file removed``.
 
 .. note::
 
