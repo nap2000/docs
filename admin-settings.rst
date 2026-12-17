@@ -127,8 +127,17 @@ Security
 *  Minimum password strength.
 *  Require security manager privilege to delete data.  When set, only users with the security manager group can
    delete all the data for a survey or restore it, see :ref:`delete-restore`.  Deleting individual records is not affected.
+   From Smap Server version 27.01 it also applies to erasing a survey.  When it is not set, administrators and security
+   managers can delete all the data of a survey or erase it.
 *  Years the audit of erased data is kept.  The record of each erasure, the case summaries and the case history without
    answers, see :ref:`erased-data`.  From 1 to 100 years, 7 by default.  Requires Smap Server version 27.01+.
+*  Allow erasing of data.  Set by default.  Clear it to keep all data: deleted surveys are then not erased, by hand
+   or automatically, and the results of a survey cannot be deleted or restored.  Data that must be removed for data protection,
+   such as a right to be forgotten request or a retention period, is still removed.  See :ref:`erase-surveys`.
+   Requires Smap Server version 27.01+.
+*  Days files of erased data stay in S3.  When a survey or organisation is erased its files are removed from the
+   server at once, but their copies in S3 are kept this long, 100 days by default, so the data can still be restored
+   with a database backup.  0 keeps them for ever.  Up to 3650 days.  Requires Smap Server version 27.01+.
 *  How long the server's log is kept.  Requires Smap Server version 27.01+.  Each day log entries older than
    **Days log entries are kept before archiving**, 365 by default, are moved to an archive, which the **Logs** page does
    not show.  Views, tasks, emails, notifications, errors and other routine entries are moved sooner, after

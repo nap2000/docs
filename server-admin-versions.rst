@@ -104,6 +104,23 @@ Release Pending.  Not available for download.
 #.  The emailed operations summary has a **People** sheet with each person's open cases and tasks, how many are overdue
     and the age of their oldest.
 
+#.  Erasing data can be turned off.  With **Allow erasing of data** off in the server settings nobody can erase a
+    survey, delete all of a survey's data or restore it, and deleted surveys are not erased automatically.  The buttons
+    say so before asking for confirmation.  See :ref:`server-settings` and :ref:`erase-surveys`.
+
+    *   **Check before upgrading:** only administrators and security managers can erase a survey or delete all of its
+        data, or only security managers when **Require security manager privilege to delete data** is set.  Previously
+        analysts could.
+
+#.  The files of an erased survey or organisation are kept in S3 for 100 days, set in the server settings, so they can
+    be restored along with a database backup, and are then deleted by the subscriber.  Once a week files in S3 that
+    belong to no survey or organisation are deleted too.  Previously they were left in S3.
+
+    *   **Check before upgrading:** the bucket must be used by this server only.  The weekly clean up starts 100 days
+        after the upgrade.
+
+#.  The totals on the monitor page are quicker on servers with many submissions, for all surveys or one survey.
+
 26.12.04
 --------
 
