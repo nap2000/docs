@@ -146,6 +146,9 @@ Security
    7 by default, or kept for ever when it is 0.  **Days user trail points are kept**, 100 by default, sets how long the
    locations recorded by FieldTask user trails are kept.  Previously these periods were fixed and were applied each time the
    server was upgraded, and archived entries were never deleted.
+*  Days report files are kept.  Files sent to the :ref:`ingest` module are deleted this many days after they were sent,
+   365 by default, or kept for ever when it is 0.  The record of each upload, with its result and errors, stays.  Up to
+   3650 days.  Requires Smap Server version 27.01+.
 *  Allow anyone to register a new organisation.  When set, a **Register** menu is shown on the home page to people who are
    not logged in, and anyone can use it to create a new organisation on the server, becoming its administrator.  The new
    user is emailed a link to set their password, so the email server must be set up.  Off by default.  Leave it off
