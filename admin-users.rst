@@ -104,6 +104,7 @@ Specify the security groups that they user belongs to. These include:
 *  Manage Tasks: Can create and manage tasks
 *  Organisational Admin:  Can create organisations and move between them
 *  Security Manager:  Can create and assign security roles
+*  Template Data Submit:  Can send report files in the Ingest module, see :ref:`ingest` (v27.01+)
 *  View Data.  Can view data but not modify it
 *  View Own Data.  Can view their own data, that is data records that they submitted
 
@@ -125,6 +126,26 @@ Roles
 +++++
 
 Assign roles to the user.
+
+.. _user-modules:
+
+Modules
++++++++
+
+Requires Smap Server version 27.01+.
+
+Choose the modules shown in the user's **Modules** menu, and the module they start in when they log on.
+
+*  **Modules**.  Only the modules that the ticked security groups give access to are listed, and the list changes
+   as soon as you tick or untick a security group.  Untick a module to hide it from the user's Modules menu and from the menu bar on the home page.
+   This only changes the menus.  The user's security groups still decide what they can use, so a user who could
+   reach a hidden module before can still open its pages and use its services.  The **Admin** module cannot be
+   hidden from a user who has the Administrator security group, as they would no longer be able to change this.
+*  **Start module**.  The module the user is taken to after logging on from the home page.  Only modules that the
+   user's security groups give access to and that are shown are offered, so an enumerator cannot start in
+   **Analysis**.  The list changes as you tick security groups and modules.  Leave it at **Default** to start the user
+   in **Admin** if they have access to it, otherwise in **Analysis**, otherwise in **Web Forms**.  If the user's
+   security groups later change so that they can no longer use their start module, they start in the default instead.
 
 Organisation
 ++++++++++++
@@ -149,8 +170,8 @@ On the users page select the users tab and then the menu "File" and then "Export
    
    Exported User List
 
-All the users in the organisation will be included in the exported spreadsheet along with their security groups, projects and roles.  The password 
-column will be empty, it is only used when importing a new user.
+All the users in the organisation will be included in the exported spreadsheet along with their security groups, projects, roles,
+hidden modules and start module.  The password column will be empty, it is only used when importing a new user.
 
 Importing Users
 +++++++++++++++
@@ -165,6 +186,12 @@ The exported spreadsheet above, can be used as a template to add new users.  Spe
 *  projects - Project names separated by semicolons
 *  roles - Role names separated by semicolons
 *  language - the users default language
+*  hidden_modules - Modules to hide from the user's Modules menu, separated by semicolons, see :ref:`user-modules`.  The
+   names are edit, admin, webforms, console, analysis, workflow, mailouts, api, reports, locations, operations, billing
+   and privacy.  Requires Smap Server version 27.01+.
+*  start_module - The module the user starts in after logging on, one of the names above.  Leave it empty for the
+   default.  A row whose start module the user's security groups do not give access to, or that is hidden, is refused.
+   Requires Smap Server version 27.01+.
 
 Then to import the users select the menu "File" and then "Import".  Select the checkbox if you want the users in the file to replace users currently on
 the system.

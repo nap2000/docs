@@ -155,17 +155,115 @@ However after erasure the data cannot be recovered.
 Downloading
 -----------
 
-Select the download button next to a survey.  A dialog will be shown allowing the selection of the type of download.  The 
-options are:
+Select **Actions** next to a survey and then **Download**.  A dialog will be shown allowing the selection of the type of
+download.  The options are:
 
 *  XLS Form.  
 *  XML Form.  This is in XForm standard and may be useful if you need to copy your survey to a different system that
    imports data in this format.
-*  Codebook.  Shows the codes used in the survey with the corresponding label text.  For example you may have specified
-   the values for choices as a, b.  The codebook will show what these values mean.
+*  Codebook.  A PDF of the survey's codebook.  See :ref:`codebook`.
 *  PDF Template.  A PDF view of the survey that looks a little like a paper form might look.
 
 The current version of the survey will be downloaded.  If you want to get older XLS Form versions you can use the changes page.
+
+.. _codebook:
+
+Codebook
+--------
+
+Requires Smap Server version 27.01+.
+
+A codebook describes the data a survey collects, so that somebody analysing the data knows what each column holds and what
+each code means.  For example you may have specified the values for choices as a, b.  The codebook shows what these values
+mean.
+
+Open it by selecting **Actions** next to a survey and then **Codebook**, or from the survey editor by selecting **File** and
+then **Codebook**.  The codebook opens in a new browser tab.
+
+*  Only questions that hold data are included.  Notes, groups and the begin and end of repeats are left out.
+*  Each form, the main form and each repeating group, has its own section.  Questions are identified by their name.
+*  For each question it shows the type, the label and hint, the values the data can take, including the code and label of
+   each choice, and the rules that apply to it such as relevance, constraints, calculations and whether it is required,
+   read only, hidden or personal information.
+*  Preloads such as the start time and device id are listed, along with the instance id and instance name.
+*  A survey with several languages shows one language at a time.  Select the language at the top of the page.
+*  Search filters the questions by name or label.
+
+**Create PDF** downloads the codebook as a PDF.  The codebook option in the download dialog creates the same PDF, in
+portrait or landscape.
+
+.. _codebook-bundle:
+
+Bundle Codebook
+^^^^^^^^^^^^^^^
+
+Requires Smap Server version 27.01+.
+
+The surveys of a bundle share their records, see :ref:`survey-bundles`.  A bundle codebook describes the record as a whole:
+the questions of every survey in the bundle that you can see, each listed once.  It is the one place to see all of a
+bundle's questions together and where its surveys differ.
+
+When a survey is in a bundle the codebook page shows **Codebook for**.  Select **Whole bundle**.
+
+*  Questions are matched by the column they are stored in, so a question in several surveys is listed once.  Each form,
+   the main form and each repeat, has its own section.
+*  A question that is not in every survey shows the surveys it is in.  A question with no list of surveys is in all of them.
+*  A question is shown as most of the surveys that include it have it.  If some surveys have a different label, type or
+   rule, such as a different relevance or constraint, they are listed under it with what is different.
+*  Choices are matched by their value.  A choice that only some surveys offer shows those surveys, and a choice with a
+   different label in some surveys shows the other labels and the surveys that use them.
+*  Surveys in the bundle that you do not have access to are left out, and the page says how many.
+
+**Create PDF**, **Export** and **Frequencies** all work on the bundle codebook.  The frequencies are the same as for each
+survey of the bundle, as they count the bundle's records.
+
+.. _codebook-frequencies:
+
+Frequencies
+^^^^^^^^^^^
+
+Turn on **Frequencies** to add figures from the collected data to the codebook.  They need the **Analyst** or **View Data**
+security group, see :ref:`security-groups`.
+
+*  The number of records and the time of the latest upload.  Each repeat shows how many rows it has.
+*  For each question, how many answered and how many are missing.  A question that was not asked because of its relevance
+   counts as missing.
+*  For a select question, the count and percentage for each choice.  The percentage is of those that answered, so for a
+   select multiple question they can add up to more than 100%.  Answers to a select one question that are not one of its
+   choices are counted as other values.
+*  For a number, the minimum, maximum, mean, median and standard deviation.
+*  For a date or time, the earliest and latest.
+*  For text, only how many answered.  Answers are never shown.
+
+Surveys in a bundle share their records, so the figures for each survey in the bundle are for all of the bundle's records,
+the same records the console shows for any of its surveys.  Only the records you can see are counted: the row filters of your roles apply, only your own records are counted if you can
+only view your own data, and deleted records are left out.  A
+question your roles do not let you see shows "Not shown for your role".  The rows of a repeat are counted when the record
+they belong to is counted.
+
+To stop a person being picked out, counts from 1 to 4 are shown as **<5**.  Where such a count could be worked out from the
+other counts, for example from the total answered, one of the other counts is shown as **hidden** as well.  Number and date
+figures are only shown when 5 or more answered.
+
+Counting a large survey takes time, so the frequencies are kept for 10 minutes and the time they were counted is shown.
+Changes made since then appear when they are next counted.  The median is not shown for more than 1,000,000 records.  If the
+server is busy counting for other people, or counting takes more than two minutes, a message asks you to try again later.
+
+With **Frequencies** on, **Create PDF** and the DDI export include the frequencies.  In the DDI export they are written as
+summary statistics and category frequencies, and hidden counts are left out.  The codebook in the download dialog does not
+include them.
+
+**Export** downloads the codebook in a standard format that other tools can read.  The variables are the columns of the
+data as exported to CSV, including columns added by the server and one column per choice for select multiple questions that
+are not compressed.
+
+*  DDI Codebook 2.5 (XML).  The Data Documentation Initiative standard used by data archives and catalogs such as NADA.
+*  Frictionless Data Package (JSON).  A data package with a table schema for each form, giving each column's type,
+   allowed values and choice labels.
+
+.. note::
+
+  SPSS and Stata labels are already included when data is exported from **Analysis** in those formats.
 
 Blocking Surveys
 ----------------
@@ -182,8 +280,8 @@ the survey and ask the enumerator to resubmit.
 Public Links to WebForms
 ------------------------
 
-You can get a public link to a WebForm. To do this click on the **Get Link** button. You can then add or delete the link for the survey.
-The link button shows in dark blue for surveys that have a public link.
+You can get a public link to a WebForm. To do this select **Actions** next to the survey and then **Get Link**. You can then add or
+delete the link for the survey.  The **Actions** button is highlighted in orange for surveys that have a public link.
 
 The link can be copied and emailed to someone so that they can complete a survey without having to have an account on the 
 server.
@@ -198,5 +296,5 @@ server.
 
 .. warning::
 
-  The public link does not expire.  If you want to stop submissions from anonymous users you can delete the link by clicking on the **Get Link**
-  button and then selecting **delete**.
+  The public link does not expire.  If you want to stop submissions from anonymous users you can delete the link by selecting **Get Link**
+  and then **delete**.

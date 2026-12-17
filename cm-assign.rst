@@ -31,6 +31,10 @@ Case Escalation
 The escalation of a case is its re-assignment to a different person after an event.  This can be done manually
 in the console or automatically using a notification.
 
+A closed case is never escalated automatically (27.01+).  A notification whose filter matches a closed case, for
+example one submitted already closed, leaves it unassigned.  The case's history names it by its key, or its
+record number when it has no key.
+
 Automatic Assignment
 --------------------
 

@@ -1,3 +1,6 @@
+.. _survey-bundles:
+
+
 Many Forms - One Table of Data
 ==============================
 

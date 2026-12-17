@@ -49,7 +49,8 @@ criticality of the cases currently in the console.
 Alerts
 ------
 
-Alerts can be added to cases.  These are triggered a specified period of time after the case is first created. 
+Alerts can be added to cases.  These are triggered a specified period of time after the case is first created, or
+after the last activity on the case.  An alert can also be restricted to cases that nobody is assigned to. 
 The alert is then shown in the console and can also be used to trigger notifications or escalations of the case. In 
 the console you can view the current alert on a record in the table view and create a chart in the chart view to 
 show a summary of current alerts.

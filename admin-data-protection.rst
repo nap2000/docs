@@ -137,18 +137,101 @@ Only the checked rows are redacted. Redaction cascades to any child (repeat) for
 linked to the selected parent records. All redaction actions are audit-logged at
 the organisation level.
 
+The same answers are also removed from the other places the server keeps them (27.01+):
+
+- **History** - the record's events keep what happened, when and who did it, and which questions changed, but not the
+  values, message text or addresses, task details or notification content.  The record's :ref:`Timeline <console_history>`
+  shows these events with *Details removed for data protection*.
+- **Files** - the files of media questions flagged as personal data, their thumbnails, and the files sent with
+  notifications and email replies of the record are deleted, from the server and from S3 if it is used.
+- **Submissions** - in the files the record was submitted in, the answers to personal data questions are replaced with
+  ``[REDACTED]``.  The files are kept so that data can still be restored from them.  The audit file of the submission is
+  deleted, and so is the raw audit kept with the record, as these can hold earlier answers.
+
+A redacted photo, audio, video or file answer is shown as ``[REDACTED]`` in the console, exports and the API, rather
+than as a link, and stays redacted if the survey's data is restored from its submissions.
+
+If the S3 bucket keeps versions of files, earlier versions stay until the bucket's own rules remove them.
+
 This final step will be disabled unless the option to enable redactions is set in the :ref:`other-settings` tab of the settings page.
+The search can still be used when it is off.  Turn it on only when the organisation is ready to act on requests, as a
+redaction cannot be undone.
+
+.. _erased-data:
+
+Audit of Erased Data
+--------------------
+
+When a survey is erased, by hand or automatically, or its results are deleted, the server keeps a record that it
+happened (27.01+).  It keeps the fact and not the content:
+
+- **The erasure** - the survey, the tables and the number of records, cases and events erased, how it was erased and
+  who erased it and when.  It holds no record data.
+- **A summary of each case** that had history - when it was created and closed, the status that closed it, its
+  owners as user ids, and how many events of each type it had.  The case's key is not kept, as keys are often names or
+  identity numbers.
+- **The history of each case** - what happened, when and who did it, and which questions changed, but not the
+  values, message text or addresses, task details or notification content.
+
+Redactions for a data subject made with the :ref:`right to be forgotten <rtbf>` are also recorded, without saying who
+they were about.
+
+Organisation administrators can view this audit from **Reports** > **Erased data** on the Logs page.  Each view is
+recorded in the log.  The audit cannot be changed or deleted, and is removed 7 years after the erasure, or when the
+organisation is deleted.  The number of years can be changed in the :ref:`server-settings`.
+
+.. _legal-hold:
+
+Legal Hold
+----------
+
+A legal hold keeps data that may be needed for a legal matter, an investigation or an audit (27.01+).  It can be placed on
+a whole survey bundle, or on one case.  While a hold is in place nothing it covers can be erased or redacted:
+
+- the survey cannot be erased, by hand, automatically after it was deleted, or by deleting its project
+- the survey's results cannot be deleted
+- a held case cannot be redacted with the :ref:`right to be forgotten <rtbf>`, and nothing in a held bundle can be
+
+Records can still be edited, deleted and restored, as each change is kept in the record's history.  A hold on one case
+stops the results of its survey being deleted, as that would erase the case too.
+
+Holds are placed and released by **security managers**.  Each needs a reason, such as the matter it is held for, and
+the release can have one too.  A released hold is kept, with who placed and released it and when.
+
+- **A bundle** - open the case settings page for a survey of the bundle and select the **Legal hold** tab.  The tab
+  lists the bundle's holds, current and released, and a hold can be released from there.
+- **A case** - in the console select the record and choose **Legal hold**.  The hold and its release are shown in the
+  case's **Timeline**.
+
+A survey whose bundle, or one of whose cases, is held is marked on the forms page and the Operations page, and the
+console shows when the bundle is held.  Placing and releasing a hold is recorded in the :ref:`logs`.
 
 .. _data-retention:
 
 Data Retention
 --------------
 
-.. note::
+A survey bundle can keep its cases for a set number of months and then dispose of them automatically (27.01+).  Set
+it on the **Settings** tab of the case settings page:
 
-   Automated retention and purge is **not yet available**. Records can be deleted
-   manually using the :ref:`delete-restore` tools. Configurable retention policies
-   with automatic purging are planned for a future release.
+- **Keep cases for (months)** - how long a case is kept after it is closed.  For a bundle without case statuses the
+  time is counted from the record's last submission.  A record that was deleted is counted from its last submission
+  too.  Leave it empty to keep cases for ever.
+- **At the end of the retention period** - what happens to the case:
+
+  - **Delete** removes every version of the record, its sub form records, its files and its submissions.  A restore
+    of the survey's data does not bring it back.
+  - **Anonymise** keeps the record and replaces the answers to questions flagged as :ref:`personal data
+    <pii-question-flags>` with ``[REDACTED]``, as the :ref:`right to be forgotten <rtbf>` does.  Other answers are
+    kept, so the case can still be counted and reported on.  The case is not disposed of again.
+
+Either way the case's history keeps what happened and loses the content, as for the :ref:`audit of erased data
+<erased-data>`, and each disposal is listed in **Reports** > **Erased data** on the Logs page.
+
+Cases are disposed of once a day, at most 500 cases of a bundle at a time.  A case or bundle under :ref:`legal hold
+<legal-hold>` is kept until the hold is released.  The settings page shows how many cases are due now and within 30
+days, and when the last disposal was.  Saving a new or shorter retention period, or a change to what happens,
+first says how many cases will be disposed of at the next run.  Disposal cannot be undone.
 
 .. _cookie-compliance:
 

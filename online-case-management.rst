@@ -26,6 +26,8 @@ On the settings tab specify:
 *  The status value that indicates that the case is complete
 *  Allow multiple assignees (26.12.01+).  Let a case be assigned to more than one person at a time, or to everyone in
    a role.  Escalations then add people rather than replacing them.  See :ref:`multiple_assignees`.
+*  Give access to linked cases (27.01+).  The people a case is assigned to can also view the cases it is linked to as
+   related, parent or child.  See :ref:`cm-linked-access`.
 
 
 .. figure::  _images/case1.jpg
@@ -47,6 +49,15 @@ Each alert has:
 
 *  A name
 *  An interval after the case is created when the alert will be raised
+*  What the interval is timed from (requires SmapServer 27.01):
+
+   *  **When the case was opened or reopened**.  The alert is raised once
+   *  **The last activity on the case**.  Activity is a change, an assignment, a task or a message received.  Alerts,
+      notifications and messages sent by the server are not activity.  The alert is raised again after each new spell
+      with no activity, so it can be used for cases that have gone quiet
+
+*  **Only cases nobody is assigned to** (requires SmapServer 27.01).  If ticked the alert is raised only while nobody is
+   assigned to the case
 *  A filter (Optional from release 23.09). If specified this restricts the records that will generate the alert
 
 .. figure::  _images/case2.jpg

@@ -432,6 +432,11 @@ that were applied.
 Choosing **Use other change** puts the other person's value back, and this is shown as a new change in the timeline.
 When every answer has been reviewed the conflict status becomes **Resolved** and shows who reviewed it.
 
+**Editing in the console** (27.01+).  A change made in the console is checked when it is saved.  If somebody else has
+changed one of the same answers since you opened the record, the save is refused and the message shows the answer as it
+is now, so neither change is lost without anyone knowing.  Check the record and make your change again if it is still
+needed.  Answers that only you changed are saved as normal, and keep any other answers the other person changed.
+
 A record with unresolved conflicts can still be updated and closed as normal.  To be told when a conflict happens create a
 notification with the trigger **Conflicting update**, see :ref:`notifications`.
 

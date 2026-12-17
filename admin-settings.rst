@@ -127,6 +127,28 @@ Security
 *  Minimum password strength.
 *  Require security manager privilege to delete data.  When set, only users with the security manager group can
    delete all the data for a survey or restore it, see :ref:`delete-restore`.  Deleting individual records is not affected.
+   From Smap Server version 27.01 it also applies to erasing a survey.  When it is not set, administrators and security
+   managers can delete all the data of a survey or erase it.
+*  Years the audit of erased data is kept.  The record of each erasure, the case summaries and the case history without
+   answers, see :ref:`erased-data`.  From 1 to 100 years, 7 by default.  Requires Smap Server version 27.01+.
+*  Allow erasing of data.  Set by default.  Clear it to keep all data: deleted surveys are then not erased, by hand
+   or automatically, and the results of a survey cannot be deleted or restored.  Data that must be removed for data protection,
+   such as a right to be forgotten request or a retention period, is still removed.  See :ref:`erase-surveys`.
+   Requires Smap Server version 27.01+.
+*  Days files of erased data stay in S3.  When a survey or organisation is erased its files are removed from the
+   server at once, but their copies in S3 are kept this long, 100 days by default, so the data can still be restored
+   with a database backup.  0 keeps them for ever.  Up to 3650 days.  Requires Smap Server version 27.01+.
+*  How long the server's log is kept.  Requires Smap Server version 27.01+.  Each day log entries older than
+   **Days log entries are kept before archiving**, 365 by default, are moved to an archive, which the **Logs** page does
+   not show.  Views, tasks, emails, notifications, errors and other routine entries are moved sooner, after
+   **Days views are kept before archiving**, 100 by default.  Erasures, legal holds, retention and data protection
+   searches are not routine entries.  Archived entries are deleted after **Years archived log entries are kept**,
+   7 by default, or kept for ever when it is 0.  **Days user trail points are kept**, 100 by default, sets how long the
+   locations recorded by FieldTask user trails are kept.  Previously these periods were fixed and were applied each time the
+   server was upgraded, and archived entries were never deleted.
+*  Days report files are kept.  Files sent to the :ref:`ingest` module are deleted this many days after they were sent,
+   365 by default, or kept for ever when it is 0.  The record of each upload, with its result and errors, stays.  Up to
+   3650 days.  Requires Smap Server version 27.01+.
 *  Allow anyone to register a new organisation.  When set, a **Register** menu is shown on the home page to people who are
    not logged in, and anyone can use it to create a new organisation on the server, becoming its administrator.  The new
    user is emailed a link to set their password, so the email server must be set up.  Off by default.  Leave it off
@@ -380,6 +402,10 @@ organisation dialog on the **Organisations** tab of the users page.
 *  Allow editing of results.  Allow results to be edited on the server.
 *  Allow notifications to be sent from WebForms.
 *  Enable opt in.  Require the recipient of an email to opt in before they are sent emails.
-*  Enable redactions.  Allow personal data to be redacted, see :ref:`rtbf`.
+*  Enable redactions.  Allow data protection officers to redact a person's data with the right to be forgotten, see
+   :ref:`rtbf`.  Redaction replaces the answers to questions flagged as personal data with ``[REDACTED]``, in the record
+   and its history, files and submissions, and cannot be undone.  When it is off, which is the default, people can still
+   be searched for but nothing can be redacted.  It does not affect bundles set to anonymise cases at the end of their
+   :ref:`retention period <data-retention>`.
 *  Minimum password strength.  See :ref:`password-strength`.  Only a user with the security manager group can change
    this setting.  Other administrators can see the value but not change it.

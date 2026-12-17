@@ -8,7 +8,7 @@ Switch on AI Access
 
 Smap can act as an MCP server, which lets an AI client such as Claude Code or ChatGPT work with your
 server on somebody's behalf: reading data, changing surveys, administering users. It is off on every
-server until a server owner switches it on.
+server until a server owner switches it on. It is available from Smap Server version 27.01.
 
 This page is for somebody running their own Smap server. If you are on one of our hosted servers you
 cannot change these settings - ask us to switch it on for you. Once it is on, everything else is on
@@ -31,7 +31,7 @@ Switching it on
 
 Only a server owner can do this.
 
-#.  Settings, then the **MCP Server** section.
+#.  Settings, the **Server** tab, then the **MCP Server** section.
 #.  Tick **Enable the MCP server**. Until this is ticked every MCP address answers as though it does
     not exist, and no token works.
 #.  Leave **How AI clients register** at *Client ID Metadata Documents, with dynamic registration for
@@ -50,7 +50,7 @@ The other settings there:
 **Allow AI clients to manage users and their permissions**
   Off, on every server, until somebody deliberately turns it on. See below.
 
-Nothing works until a user is also given the **mcp access** security group, which only a server owner
+Nothing works until a user is also given the **AI Access** security group, which only a server owner
 can grant and only while the MCP server is on. See :ref:`ai-access`.
 
 The permissions switch
@@ -97,7 +97,7 @@ Problem Resolution
 ------------------
 
 **Nothing works at all and the address is not found**
-  The MCP server is switched off, or the user does not have the **mcp access** group. Both answer the
+  The MCP server is switched off, or the user does not have the **AI Access** group. Both answer the
   same way deliberately, so that an unauthorised caller learns nothing about whether the feature
   exists.
 

@@ -72,6 +72,9 @@ You can then click on the button to delete the data.
   If the server owner has set **Require security manager privilege to delete data** in the server settings
   (:ref:`server-settings`) then only users with the security manager group can delete or restore all the data for a survey.
 
+  From Smap Server version 27.01 only administrators and security managers can delete all the data, or only security
+  managers if that setting is on.  If the server owner has turned off **Allow erasing of data** then nobody can.
+
 Restoring All Records
 +++++++++++++++++++++
 
@@ -80,7 +83,9 @@ Underneath the "Delete Data" button is the "Restore Data" button.  This will res
 .. warning::
 
   Because the records are restored from the initial raw submissions, if you have done any data cleaning or updated the data via the console
-  then these changes will be lost.
+  then these changes will be lost.  So will any records that were imported rather than submitted.
+
+  From Smap Server version 27.01 the data cannot be restored if the server owner has turned off **Allow erasing of data**.
   
 Uploading data to a deleted survey
 ++++++++++++++++++++++++++++++++++
@@ -127,11 +132,13 @@ you want to restore and click the "Restore Forms" button.
 
   Deleted surveys will be automatically erased after 100 days.
 
+.. _erase-surveys:
+
 Erasing Survey Templates
 ------------------------
 
-Only deleted surveys can be erased, this happens automatically after 100 days, however you can manually erase a deleted 
-survey at any time.  Follow the steps for restoring deleted surveys but instead of 
+Only deleted surveys can be erased, this happens automatically after 100 days, however an administrator or security
+manager can manually erase a deleted survey at any time.  Follow the steps for restoring deleted surveys but instead of 
 clicking on "Restore Forms" click on "Erase Forms". The data has now been removed from the production
 server and only exists in backups. As these backups are purged after 100 days the timer is ticking if you
 change your mind and want to get the data back.  
@@ -140,6 +147,22 @@ change your mind and want to get the data back.
 
   Erased surveys can only be restored from data backups which requires work by IT operations.  
   So it won't happen unless you have a support contract.
+
+A record of the erasure, a summary of each case and its history without the answers are kept (27.01+).
+See :ref:`erased-data`.
+
+.. note::
+
+  From Smap Server version 27.01:
+
+  *  Only administrators and security managers can erase a survey, or only security managers if the server requires
+     the security manager privilege to delete data.  Previously analysts could too.
+  *  Erasing can be turned off for the whole server, see :ref:`server-settings`.  Deleted surveys are then kept until
+     it is turned on again.
+  *  The media and submission files of an erased survey stay in S3 for 100 days, set by the server's
+     **Days files of erased data stay in S3**, so they can be restored along with a database backup.  After that they
+     are removed.  Once a week the server also removes files in S3 of surveys and organisations it no longer has, that
+     have not changed for that long.  This assumes the S3 bucket is used by that server alone.
 
 Purging Backups
 ---------------

@@ -148,7 +148,9 @@ metadata (owner, open/closed state) and its field values, and lets the manager
 From version 26.12.01 the viewer also lists **Who has this case**: the people assigned to it and those who have it as a
 reference, how each was assigned (console, escalation, device, operations) and, if it was through a role, which role,
 and who added them and when.  The button beside each person takes them off the case.  Record lists show how many
-people have each case as a reference, and how many times it has been reopened (:ref:`case_reopen`).
+people have each case as a reference, and how many times it has been reopened (:ref:`case_reopen`).  From version
+27.01 a reference given because the person is assigned a linked case shows *via link from* that case's survey
+(:ref:`cm-linked-access`).
 
 Configuration
 -------------
@@ -171,5 +173,5 @@ An **Operations Summary** can be emailed on a schedule. It is configured as an
 ordinary periodic email notification: when editing a periodic email
 notification, choose *Operations Summary* as the report instead of a survey
 report. The digest is an XLSX workbook with sheets for the KPIs, the units (RAG),
-the at-risk records (overdue and stale) and the open alerts, and is sent to the
+each person's open work (27.01+, as in the **By person** view), the at-risk records (overdue and stale) and the open alerts, and is sent to the
 notification's recipients on its schedule.

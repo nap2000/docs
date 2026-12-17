@@ -6,6 +6,121 @@ Application Change History
 .. contents::
  :local:
 
+27.01.01
+--------
+
+Release Pending.  Not available for download.
+
+#.  Map overlays.  Polygons such as provinces or districts can be uploaded as GeoJSON or CSV in a new **Map overlays**
+    tab in Shared Resources, and dashboard maps can group their records by them, either by location or by matching an
+    answer to the name of each polygon.  The second needs no GPS in the data.  An overlay can be downloaded as GeoJSON
+    to upload into another organisation.  See :ref:`map-overlays` and
+    :ref:`dashboard-region-overlays`.
+
+#.  Modules can be hidden from a user.  On the users page an administrator can untick modules to remove them from the
+    user's **Modules** menu, and choose the module the user starts in after logging on.  Both can also be set in the
+    users spreadsheet with the ``hidden_modules`` and ``start_module`` columns.  This only changes the menus; the user's
+    security groups still decide what they can use.  See :ref:`user-modules`.
+
+#.  A codebook for a whole survey bundle lists the questions of all of its surveys once, with the surveys each question
+    and choice is in and where the surveys differ.  See :ref:`codebook-bundle`.
+
+#.  Codebooks are created by the server from the survey and are shown as a page before being downloaded.  Open one from
+    **Actions** on the forms page or from **File** in the survey editor.  The page can be searched, shows one language at a
+    time, describes the values each question can hold and can be downloaded as a PDF, or exported as DDI Codebook 2.5 or
+    a Frictionless Data Package for use in other tools.  Frequencies of the collected data can be added: counts for each
+    choice, how many answered, and figures for numbers and dates, over the records the user can see, with small counts
+    hidden.  See :ref:`codebook` and :ref:`codebook-frequencies`.
+
+    *   The codebook in the download dialog of the forms page is the same PDF, in portrait or landscape.
+    *   The separate codebook program is no longer used.  Upgrading removes ``codebook.jar`` and ``gettemplate.sh`` from
+        ``/smap_bin``.
+
+#.  On the forms page the buttons for each survey are now in an **Actions** menu: open the web form, codebook, get link
+    and download.  The **Actions** button is highlighted for surveys that have a public link.
+
+#.  Screen readers can name every column of the tables in the console, analysis, tasks, campaigns, contacts, logs and
+    administration pages.  Columns that hold buttons, and the filters under the columns, now have labels.
+
+#.  The French, Portuguese, Ukrainian, Arabic and Hindi translations are complete.
+
+#.  In the change history of a survey, the file of an XLS Form uploaded before February 2025 is listed without a link, as
+    the file was not kept.
+
+#.  The right to be forgotten redaction also removes the answers from the record's history, its files and the files it
+    was submitted in.  A redacted media answer is shown as ``[REDACTED]`` in the console, exports and the API, not as a
+    broken link, and stays redacted when data is restored.  See :ref:`rtbf`.
+
+#.  When a survey is erased or its results are deleted, a record of the erasure, a summary of each case and the case
+    history without its answers are kept, for 7 years by default, set in the server settings.  Organisation administrators can see them from **Reports** >
+    **Erased data** on the Logs page.  See :ref:`erased-data`.
+
+#.  A legal hold can be placed on a survey bundle or on one case.  While it is in place the data cannot be erased,
+    the survey's results deleted or the case redacted, including automatic erasure of a deleted survey.  Holds are placed
+    and released by security managers from the **Legal hold** tab of the case settings page, or the **Legal hold** button
+    in the console, and are marked on the forms page, the console and the Operations page.  See :ref:`legal-hold`.
+
+#.  A survey bundle can keep its cases for a set number of months after they close, or after their last submission
+    for a bundle without case statuses, and then delete or anonymise them automatically.  Set it on the **Settings** tab
+    of the case settings page.  Cases under legal hold are kept.  See :ref:`data-retention`.
+
+#.  Cases can be linked to each other, as related, duplicate or parent and child, in the same survey or in different
+    surveys.  Use the **Links** tab of a case in the console.  See :ref:`cm-links`.  With **Give access to linked
+    cases** on in the case settings, the people a case is assigned to can also view its linked cases.  See
+    :ref:`cm-linked-access`.
+
+#.  People index: set which questions of a survey bundle hold the people its cases mention and find the same person
+    across cases.  The same id number or phone joins people, similar names are suggested to confirm or reject.  Set the
+    roles on the **People** tab of the case settings page, and search from **People** in the console menu.  See
+    :ref:`cm-people`.
+
+#.  Security fix: the OWASP Java HTML Sanitizer library is updated from version 20220608.1 to 20261110.1.  This fixes
+    CVE-2025-66021, a cross-site scripting issue where HTML containing ``noscript`` and ``style`` tags could get past the
+    sanitizer.  Smap's sanitizer settings do not allow those tags, so the issue could not be triggered in Smap.
+
+#.  How long the log and user trails are kept are server settings, applied each day rather than when the server is
+    upgraded.  Archived log entries are deleted after 7 years by default, previously they were kept for ever.  See the
+    Security section of :ref:`server-settings`.
+
+    *   **Check before upgrading:** erasing and deleting results no longer delete the record history, it is kept
+        without its content.  Erasures made before the upgrade are not in the audit.
+
+    *   **Check before upgrading:** this applies to redactions made after the upgrade.  Records redacted before then
+        keep their history and files.
+
+#.  A case alert can be timed from the last activity on the case, rather than from when it was opened, and is then raised
+    again after each new spell with no activity.  An alert can also be limited to cases that nobody is assigned to.  The
+    AI assistant's case settings show both.  See :ref:`case-management-config`.
+
+#.  Operational issues: people who may be the same person are one issue for the group rather than one for each pair.
+    A conflicting update is listed under the survey it was saved in and names the case by its key.
+
+#.  A change made in the console is refused if somebody else changed one of the same answers since the record was
+    opened.  Previously the later save replaced the other person's change.  See :ref:`console_conflicts`.
+
+#.  A closed case is never escalated by a notification.  Escalations in a case's history name the case by its key
+    rather than its instance id.
+
+#.  The emailed operations summary has a **People** sheet with each person's open cases and tasks, how many are overdue
+    and the age of their oldest.
+
+#.  Erasing data can be turned off.  With **Allow erasing of data** off in the server settings nobody can erase a
+    survey, delete all of a survey's data or restore it, and deleted surveys are not erased automatically.  The buttons
+    say so before asking for confirmation.  See :ref:`server-settings` and :ref:`erase-surveys`.
+
+    *   **Check before upgrading:** only administrators and security managers can erase a survey or delete all of its
+        data, or only security managers when **Require security manager privilege to delete data** is set.  Previously
+        analysts could.
+
+#.  The files of an erased survey or organisation are kept in S3 for 100 days, set in the server settings, so they can
+    be restored along with a database backup, and are then deleted by the subscriber.  Once a week files in S3 that
+    belong to no survey or organisation are deleted too.  Previously they were left in S3.
+
+    *   **Check before upgrading:** the bucket must be used by this server only.  The weekly clean up starts 100 days
+        after the upgrade.
+
+#.  The totals on the monitor page are quicker on servers with many submissions, for all surveys or one survey.
+
 26.12.04
 --------
 
