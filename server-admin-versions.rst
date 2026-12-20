@@ -121,6 +121,12 @@ Release Pending.  Not available for download.
 
 #.  The totals on the monitor page are quicker on servers with many submissions, for all surveys or one survey.
 
+#.  The submissions API ``/api/v1/submissions`` can return only the submissions processed after a time, with the new
+    ``processedAfter`` parameter, and each submission includes its ``processed_time``.  A client reading the API as a feed
+    can keep the latest ``processed_time`` it has seen, which misses nothing, unlike ``stopat``: submissions are not
+    processed in upload id order and a retried or reloaded submission is processed again with its old id.
+    A request that runs for more than 90 seconds is stopped and gets HTTP status 503.  See :ref:`api-submissions`.
+
 26.12.04
 --------
 

@@ -320,6 +320,8 @@ Upload
   :query: groupsurvey: The id of the survey that you want to group this new survey with.  (optional). If you do include it set it to zero to specify no group
 
 
+.. _api-submissions:
+
 Submissions
 -----------
 
@@ -366,6 +368,7 @@ Submissions
             "Instance ID": "uuid:fcbaf0a5-8ceb-413b-b180-58fc995447c4",
             "Start Time": "2019-11-08 23:25:26",
             "End Time": "2019-11-08 23:25:46",
+            "processed_time": "2019-11-08T23:25:50.123456Z",
             "User": "neil",
             "lon": 153.012455,
             "lat": -27.448157
@@ -384,8 +387,28 @@ Submissions
                 returned in this time zone.
   :query boolean links: Return links to other submission related data.
   :query text survey_ident: Only return data for the specified survey (version 21.01+)
+  :query text processedAfter: Only return submissions processed after this time (version 27.01+).  An ISO 8601 date and time
+                 such as ``2026-12-19T03:40:00Z`` or ``2026-12-19T13:40:00+10:00``.  Without an offset the time is in the
+                 time zone given by ``tz``, or UTC.  Any other value gets HTTP status 400.
   :reqheader Authorization: basic
   :statuscode 200: no error
+  :statuscode 400: ``processedAfter`` is not a date and time
+  :statuscode 503: the request ran for more than 90 seconds and was stopped (version 27.01+).  Specify a survey_ident or a smaller
+                 range and try again
+
+  Each submission includes ``processed_time``, the time it was processed into the database, in UTC (version 27.01+).
+
+  **Reading the submissions as a feed**
+
+  A submission is listed once it has been processed, which can be some time after it was uploaded.  Submissions are not
+  processed in the order of their ids, and a submission that is retried, or reloaded with its survey, is processed again
+  with its original id.  So a feed that uses ``stopat`` with the newest id it has seen can miss submissions.  Instead use
+  ``processedAfter`` (version 27.01+):
+
+  #.  Request ``processedAfter`` set to the latest ``processed_time`` saved by the last run, less a few minutes, to allow
+      for submissions being processed at the same moment.  Use ``limit`` and ``start`` to page through the results.
+  #.  Store each submission by ``instanceid``, replacing one already stored, as the same submission can be returned again.
+  #.  When the run is complete, save the latest ``processed_time`` returned.
   
 .. _timezone:
 
