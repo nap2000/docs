@@ -127,14 +127,14 @@ Release Pending.  Not available for download.
     processed in upload id order and a retried or reloaded submission is processed again with its old id.
     A request that runs for more than 90 seconds is stopped and gets HTTP status 503.  See :ref:`api-submissions`.
 
+#.  The field names returned by ``/api/v1/submissions`` and the user locations in ``/api/v1/users`` no longer change when
+    another user with a different language makes a request at the same moment.  Users whose language is French, Arabic
+    or Hindi still get the English field names, although these languages are now translated.
+
 26.12.04
 --------
 
 `Download 26.12.04 <https://smap-code.s3.us-east-1.amazonaws.com/os_smap_26_12_04_6946.tgz>`_
-
-#.  The field names returned by ``/api/v1/submissions`` and the user locations in ``/api/v1/users`` no longer change when
-    another user with a different language makes a request at the same moment.  Users whose language is French, Arabic
-    or Hindi still get the English field names, although these languages are now translated.
 
 #.  Security Fixes
 
