@@ -132,6 +132,10 @@ Release Pending.  Not available for download.
 
 `Download 26.12.04 <https://smap-code.s3.us-east-1.amazonaws.com/os_smap_26_12_04_6946.tgz>`_
 
+#.  The field names returned by ``/api/v1/submissions`` and the user locations in ``/api/v1/users`` no longer change when
+    another user with a different language makes a request at the same moment.  Users whose language is French, Arabic
+    or Hindi still get the English field names, although these languages are now translated.
+
 #.  Security Fixes
 
 26.12.02
