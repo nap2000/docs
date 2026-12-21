@@ -158,6 +158,10 @@ cannot simply switch the protection off.
 
 Once it is off you sign in with your password alone, until you choose to set it up again.
 
+If your organisation or server requires two factor authentication for your account it cannot be turned off.  You
+are shown the date it is required from and, after that date, are taken straight to setting it up when you log on.
+See :ref:`admin-security-two-factor-required`.
+
 If you lose your phone
 ++++++++++++++++++++++
 

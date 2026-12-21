@@ -17,6 +17,12 @@ Release Pending.  Not available for download.
     to upload into another organisation.  See :ref:`map-overlays` and
     :ref:`dashboard-region-overlays`.
 
+#.  Two factor authentication can be required.  A security manager can require it in an organisation, and the server
+    owner on the whole server, for users in the administrator, analyst, organisation administrator, security
+    manager, enterprise administrator and server owner groups.  Users have 14 days from their first logon after it
+    applies, then must set it up before they can use the console.  FieldTask and the API are not affected.  See
+    :ref:`admin-security-two-factor-required`.
+
 #.  Modules can be hidden from a user.  On the users page an administrator can untick modules to remove them from the
     user's **Modules** menu, and choose the module the user starts in after logging on.  Both can also be set in the
     users spreadsheet with the ``hidden_modules`` and ``start_module`` columns.  This only changes the menus; the user's

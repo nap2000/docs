@@ -69,7 +69,41 @@ Users can choose to protect their account with a code from an authenticator app 
 to their password.  It is set up by each user from their own profile menu, and
 :ref:`two-factor-authentication` describes how.
 
-There is no organisation wide setting to require it.
+.. _admin-security-two-factor-required:
+
+Requiring it
+++++++++++++
+
+Requires Smap Server version 27.01+.
+
+Two factor authentication can be made compulsory for the users who can see or change the most.  It applies to users
+in the administrator, analyst, organisation administrator, security manager, enterprise administrator and server
+owner groups.  Enumerators and other users are not asked, but can still choose to set it up.
+
+*  **Organisation**: on the settings page, tick **Require two factor authentication** in the organisation's settings.
+   Only a security manager can change this.
+*  **Server**: the server owner can tick **Require two factor authentication** in the server settings to require it
+   in every organisation, and set **Days to set up two factor authentication** (14 unless changed, 0 requires it
+   at once).
+
+Either setting is enough.  Each user has the set number of days from their first logon after it applies to them,
+whether that is because the setting was turned on or because they were given one of the groups.  Until then every
+page shows the date it is required from, with a **Set up now** button.  From that date the console only lets
+them set it up; nothing else works until they have.
+
+While it is required a user cannot turn their own two factor authentication off.  An administrator turning it off
+for a user who has lost their phone gives them a new set of days to set it up again.
+
+On the user management page the two factor column shows the date each user must set it up by.  An administrator
+can change that date with the calendar button against the user, to between 0 and 90 days from today.
+
+Turning either setting on or off, and changing a user's date, is recorded in the :ref:`logs`.
+
+.. note::
+
+  If the server owner is locked out with the server setting on, it can be turned off in the database with
+  ``update server set two_factor_required = false;``
+
 
 Seeing who has it
 +++++++++++++++++
