@@ -78,9 +78,10 @@ Release Pending.  Not available for download.
     and released by security managers from the **Legal hold** tab of the case settings page, or the **Legal hold** button
     in the console, and are marked on the forms page, the console and the Operations page.  See :ref:`legal-hold`.
 
-#.  A survey bundle can keep its cases for a set number of months after they close, or after their last submission
-    for a bundle without case statuses, and then delete or anonymise them automatically.  Set it on the **Settings** tab
-    of the case settings page.  Cases under legal hold are kept.  See :ref:`data-retention`.
+#.  A survey bundle set up for cases, with a status question and closed statuses, can keep its cases for a set number
+    of months after they close and then delete or anonymise them automatically.  Set it on the **Settings** tab of the
+    case settings page.  It is off by default, so nothing is disposed of unless it is set.  Cases under legal hold are
+    kept.  See :ref:`data-retention`.
 
 #.  Cases can be linked to each other, as related, duplicate or parent and child, in the same survey or in different
     surveys.  Use the **Links** tab of a case in the console.  See :ref:`cm-links`.  With **Give access to linked

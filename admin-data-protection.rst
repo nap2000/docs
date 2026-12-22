@@ -215,9 +215,9 @@ A survey bundle can keep its cases for a set number of months and then dispose o
 it on the **Settings** tab of the case settings page.  Only a security manager can change it; administrators and
 analysts can see it:
 
-- **Keep cases for (months)** - how long a case is kept after it is closed.  For a bundle without case statuses the
-  time is counted from the record's last submission.  A record that was deleted is counted from its last submission
-  too.  Leave it empty to keep cases for ever.
+- **Keep cases for (months)** - how long a case is kept after it is closed.  A record that was deleted is counted from
+  its last submission.  Leave it empty to keep cases for ever, which is the default: nothing is disposed of unless
+  this is set.  Only a bundle set up for cases, with a status question and closed statuses, can set it.
 - **At the end of the retention period** - what happens to the case:
 
   - **Delete** removes every version of the record, its sub form records, its files and its submissions.  A restore
