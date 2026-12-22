@@ -17,6 +17,12 @@ Release Pending.  Not available for download.
     to upload into another organisation.  See :ref:`map-overlays` and
     :ref:`dashboard-region-overlays`.
 
+#.  Report Ingest.  A new **Ingest** module loads report files, such as spreadsheets, csv files or fillable pdf forms
+    that other organisations send in, into one or more surveys.  A mapping says which cells, columns or fields go to
+    which questions.  A file is checked and then saved as records, exactly as if they had been submitted, so
+    notifications, tasks and case management follow as usual.  Users in the new **Template Data Submit** security
+    group can send files without seeing the mappings.  See :ref:`ingest`.
+
 #.  Two factor authentication can be required.  A security manager can require it in an organisation, and the server
     owner on the whole server, for users in the administrator, analyst, organisation administrator, security
     manager, enterprise administrator and server owner groups.  Users have 14 days from their first logon after it
@@ -142,6 +148,21 @@ Release Pending.  Not available for download.
 #.  The field names returned by ``/api/v1/submissions`` and the user locations in ``/api/v1/users`` no longer change when
     another user with a different language makes a request at the same moment.  Users whose language is French, Arabic
     or Hindi still get the English field names, although these languages are now translated.
+
+#.  Errors creating the reference data of a survey, such as a linked survey that no longer exists, are shown on the
+    :ref:`operational-issues` page, one issue for each survey and file, and are written to the log at most once an
+    hour rather than on every download of the survey.
+
+#.  Moving users and projects to another organisation moves only the users and projects of your own organisation.
+
+#.  The web form uses newer versions of the libraries it depends on: DOMPurify 3.5.2, i18next 26.7.2,
+    i18next-http-backend 4.1.3 and mergexml 1.2.4.  Build tools that were no longer used are removed.
+
+#.  Tomcat no longer writes its own access log on new installs, as Apache already logs every request.  On an existing
+    server the ``AccessLogValve`` can be removed from Tomcat's ``server.xml`` by hand.
+
+#.  The upgrade refreshes the list of Cloudflare addresses used to find the real address of a client, on servers that
+    are set up to sit behind Cloudflare.
 
 26.12.04
 --------
