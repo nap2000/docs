@@ -402,7 +402,7 @@ organisation dialog on the **Organisations** tab of the users page.
 *  Allow editing of results.  Allow results to be edited on the server.
 *  Allow notifications to be sent from WebForms.
 *  Enable opt in.  Require the recipient of an email to opt in before they are sent emails.
-*  Enable redactions.  Allow data protection officers to redact a person's data with the right to be forgotten, see
+*  Enable redactions.  Only a security manager can change this.  Allow data protection officers to redact a person's data with the right to be forgotten, see
    :ref:`rtbf`.  Redaction replaces the answers to questions flagged as personal data with ``[REDACTED]``, in the record
    and its history, files and submissions, and cannot be undone.  When it is off, which is the default, people can still
    be searched for but nothing can be redacted.  It does not affect bundles set to anonymise cases at the end of their

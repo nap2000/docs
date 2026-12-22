@@ -64,8 +64,8 @@ them yourself. Broadly they cover:
 
 **How things are going**
   Outstanding work across the organisation, what has happened recently, monthly usage, and finding
-  everything held about one person for a subject access request. An administrator can also read and
-  set retention periods, and a security manager can place or release a legal hold.
+  everything held about one person for a subject access request. Administrators and analysts can read
+  retention periods; a security manager can set them, and place or release a legal hold.
 
 There are some things it deliberately cannot do, listed above, and a few more: it cannot export a
 file, read or change your mail settings or keys, or switch its own access on.

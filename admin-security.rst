@@ -91,11 +91,11 @@ whether that is because the setting was turned on or because they were given one
 page shows the date it is required from, with a **Set up now** button.  From that date the console only lets
 them set it up; nothing else works until they have.
 
-While it is required a user cannot turn their own two factor authentication off.  An administrator turning it off
+While it is required a user cannot turn their own two factor authentication off.  A security manager turning it off
 for a user who has lost their phone gives them a new set of days to set it up again.
 
-On the user management page the two factor column shows the date each user must set it up by.  An administrator
-can change that date with the calendar button against the user, to between 0 and 90 days from today.
+On the user management page the two factor column shows the date each user must set it up by.  A security
+manager can change that date with the calendar button against the user, to between 0 and 90 days from today.
 
 Turning either setting on or off, and changing a user's date, is recorded in the :ref:`logs`.
 
@@ -118,14 +118,14 @@ Turning it off for a user
 +++++++++++++++++++++++++
 
 There are no recovery codes, so a user who has lost the phone their authenticator was on
-needs an administrator to turn it off for them.  A button against the user in user
-management does this.  Only administrators and organisational administrators can use it, and
-only for users in their own organisation.
+needs a security manager to turn it off for them.  A button against the user in user
+management does this.  Only security managers can use it, and only for users in their own
+organisation.
 
 The user then signs in with their password alone and may set it up again against a new phone
 whenever they choose.  They are not prompted to.
 
-Enrolment, removal, failed codes and administrator resets are all recorded in the
+Enrolment, removal, failed codes and resets are all recorded in the
 :ref:`logs`.
 
 .. warning::

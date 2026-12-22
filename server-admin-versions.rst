@@ -23,6 +23,12 @@ Release Pending.  Not available for download.
     applies, then must set it up before they can use the console.  FieldTask and the API are not affected.  See
     :ref:`admin-security-two-factor-required`.
 
+#.  Security settings are managed by security managers.  Only a user in the security manager group can view the audit
+    of erased data, change how long a bundle keeps its cases, turn redactions on or off, clear another user's two
+    factor authentication or change the date they must set it up by.  Administrators and analysts can still see a
+    bundle's retention.  Server settings stay with the server owner.  An organisation that has no security manager
+    needs one given to a user by an organisation administrator.  See :ref:`security-groups`.
+
 #.  Modules can be hidden from a user.  On the users page an administrator can untick modules to remove them from the
     user's **Modules** menu, and choose the module the user starts in after logging on.  Both can also be set in the
     users spreadsheet with the ``hidden_modules`` and ``start_module`` columns.  This only changes the menus; the user's

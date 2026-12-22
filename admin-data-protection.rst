@@ -176,7 +176,7 @@ happened (27.01+).  It keeps the fact and not the content:
 Redactions for a data subject made with the :ref:`right to be forgotten <rtbf>` are also recorded, without saying who
 they were about.
 
-Organisation administrators can view this audit from **Reports** > **Erased data** on the Logs page.  Each view is
+Security managers can view this audit from **Reports** > **Erased data** on the Logs page.  Each view is
 recorded in the log.  The audit cannot be changed or deleted, and is removed 7 years after the erasure, or when the
 organisation is deleted.  The number of years can be changed in the :ref:`server-settings`.
 
@@ -212,7 +212,8 @@ Data Retention
 --------------
 
 A survey bundle can keep its cases for a set number of months and then dispose of them automatically (27.01+).  Set
-it on the **Settings** tab of the case settings page:
+it on the **Settings** tab of the case settings page.  Only a security manager can change it; administrators and
+analysts can see it:
 
 - **Keep cases for (months)** - how long a case is kept after it is closed.  For a bundle without case statuses the
   time is counted from the record's last submission.  A record that was deleted is counted from its last submission
