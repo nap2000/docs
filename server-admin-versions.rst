@@ -165,6 +165,9 @@ Release Pending.  Not available for download.
 #.  The upgrade refreshes the list of Cloudflare addresses used to find the real address of a client, on servers that
     are set up to sit behind Cloudflare.
 
+#.  The FieldTask refresh log API ``/api/v1/audit/refresh/log`` returns at most 50,000 records in one call, and 10,000
+    if no ``limit`` is given.  Older records are read with ``start``.  See :doc:`audit-api`.
+
 26.12.04
 --------
 

@@ -237,8 +237,8 @@ FieldTask Refresh Log
 	]
 	
   :query user: The user ident to retrieve
-  :query start: The id to start from
-  :query limit: The number of records to return
+  :query start: The id to start from.  Records are returned newest first, so to get older records set start to the id of the last record returned less one
+  :query limit: The number of records to return.  (Smap 27.01+) 10,000 if not set, at most 50,000
   :query tz: Timezone
 
   :reqheader Authorization: basic
