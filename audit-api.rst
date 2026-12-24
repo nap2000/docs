@@ -121,7 +121,7 @@ Data is returned as GeoJSON.
 	}
 
   :query start: The primary key to start from
-  :query limit: The number of records to return
+  :query limit: The number of records to return.  (Smap 27.01+) 10,000 if not set, at most 50,000
   :query sort: The column name to sort on
   :query dirn: One of `asc` or `desc`, the sort direction.  If no sort is given the records are in submission order and
     `desc` returns the newest first, with `start` the highest key to return.

@@ -165,8 +165,15 @@ Release Pending.  Not available for download.
 #.  The upgrade refreshes the list of Cloudflare addresses used to find the real address of a client, on servers that
     are set up to sit behind Cloudflare.
 
-#.  The FieldTask refresh log API ``/api/v1/audit/refresh/log`` returns at most 50,000 records in one call, and 10,000
-    if no ``limit`` is given.  Older records are read with ``start``.  See :doc:`audit-api`.
+#.  In the html of an email, characters such as ``@``, ``+``, ``=`` and quotes are written as themselves again,
+    rather than as codes such as ``&#64;``, which mail clients showed correctly but programs reading the email did not
+    expect.  Email links can be phone (``tel:``), text message (``sms:``) and WhatsApp (``whatsapp:``) links as well as
+    web and email links.
+
+#.  The FieldTask refresh log API ``/api/v1/audit/refresh/log``, the audit data API ``/api/v1/audit/{survey ident}``
+    and the log API ``/api/v1/log`` return at most 50,000 records in one call, and 10,000 if no ``limit`` is given.
+    Older records are read with ``start``.  The CSV data API ``/api/v1/data.csv`` reads its records in batches, so a
+    large survey no longer has to fit in the server's memory.  See :doc:`audit-api` and :doc:`log-api`.
 
 26.12.04
 --------
